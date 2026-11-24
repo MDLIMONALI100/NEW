@@ -437,3 +437,42 @@ list.appendChild(row);
     if(e.ctrlKey&&['u','s'].indexOf(k)>-1)return stop(e);                  /* view source / save */
   },true);
 })();
+
+/* WORK PAGE: category filter (WordPress / Shopify / Custom Coded / Games) */
+(function(){
+  var list=document.getElementById('projList');
+  if(!list)return;
+  var CATS=[['all','All'],['wordpress','WordPress'],['shopify','Shopify'],['custom','Custom Coded'],['games','Games']];
+  var current='all',busy=false;
+  function catOf(row){
+    var tag=((row.querySelector('.platform-tag')||{}).textContent||'').toLowerCase();
+    var head=[(row.querySelector('h3')||{}).textContent,(row.querySelector('.proj-sub')||{}).textContent,(row.querySelector('.proj-kind')||{}).textContent,(row.querySelector('.proj-desc')||{}).textContent].join(' ').toLowerCase();
+    if(/\b(game|shooter)\b/.test(head))return 'games';
+    if(tag.indexOf('wordpress')>-1||tag.indexOf('woocommerce')>-1)return 'wordpress';
+    if(tag.indexOf('shopify')>-1)return 'shopify';
+    return 'custom';
+  }
+  var bar=document.createElement('div');
+  bar.className='proj-filter';bar.setAttribute('role','group');bar.setAttribute('aria-label','Filter projects by category');
+  bar.innerHTML=CATS.map(function(c){return '<button type="button" data-cat="'+c[0]+'" aria-pressed="'+(c[0]==='all')+'">'+c[1]+'<span></span></button>';}).join('');
+  list.parentNode.insertBefore(bar,list);
+  var empty=document.createElement('p');empty.className='proj-empty';empty.hidden=true;empty.textContent='No projects in this category yet.';
+  list.parentNode.insertBefore(empty,list.nextSibling);
+  function render(){
+    busy=true;
+    var rows=[].slice.call(list.querySelectorAll('.proj-row')),counts={all:rows.length},shown=0,n=0;
+    rows.forEach(function(r){
+      var c=catOf(r);counts[c]=(counts[c]||0)+1;
+      var hide=current!=='all'&&c!==current;
+      r.classList.toggle('is-filtered',hide);
+      if(!hide){shown++;var num=r.querySelector('.proj-num');if(num)num.textContent=String(++n).padStart(2,'0');}
+    });
+    [].forEach.call(bar.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',String(b.dataset.cat===current));b.querySelector('span').textContent=counts[b.dataset.cat]||0;});
+    empty.hidden=shown>0;
+    if(window.srScan){try{window.srScan();window.srFlush(document.querySelector('.page-active'));}catch(e){}}
+    setTimeout(function(){busy=false;},0);
+  }
+  bar.addEventListener('click',function(e){var b=e.target.closest('button[data-cat]');if(!b)return;current=b.dataset.cat;render();});
+  new MutationObserver(function(){if(!busy)render();}).observe(list,{childList:true});
+  render();
+})();
