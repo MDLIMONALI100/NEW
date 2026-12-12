@@ -281,7 +281,9 @@ list.appendChild(row);
   if(!grid||!reader)return;                                     /* the blog only lives on /blog/ */
   var COLS='id,slug,title,excerpt,cover_url,cover_alt,tags,published_at,created_at';
   var fmt=function(d){try{return new Date(d).toLocaleDateString('en',{year:'numeric',month:'long',day:'numeric'});}catch(e){return '';}};
-  var link=function(p){return '/blog/?post='+encodeURIComponent(p.slug);};
+  var link=function(p){return '/blog/'+encodeURIComponent(p.slug)+'/';};
+  var slugNow=function(){var q=new URLSearchParams(location.search).get('post');if(q)return q;var m=location.pathname.match(/^\/blog\/([^\/]+)\/?$/);return m?decodeURIComponent(m[1]):null;};
+  var staticPost=document.body.getAttribute('data-static-post');
 
   function card(p,i){
     var th=p.cover_url?'<img src="'+esc(p.cover_url)+'" alt="'+esc(p.cover_alt||p.title)+'" width="1280" height="720" loading="lazy" decoding="async">':'<div class="thumb-letter" aria-hidden="true">'+esc((p.title||'?').charAt(0))+'</div>';
@@ -396,11 +398,12 @@ list.appendChild(row);
     });
   }
   function closeReader(fromPop){
+    if(staticPost&&!pushed&&!fromPop){location.href='/blog/';return;}
     reader.classList.remove('open');reader.inert=true;document.body.classList.remove('reader-open');
     $('scroller').inert=false;document.querySelector('.navbar').inert=false;restoreMeta();
     if(!fromPop){
       if(pushed&&history.state&&history.state.post){history.back();}
-      else history.replaceState(null,'',location.pathname);
+      else history.replaceState(null,'','/blog/');
     }
     pushed=false;
     if(lastFocus&&lastFocus.focus)setTimeout(function(){lastFocus.focus();},50);
@@ -414,14 +417,20 @@ list.appendChild(row);
   });
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&reader.classList.contains('open'))closeReader(false);});
   window.addEventListener('popstate',function(){
-    var s=new URLSearchParams(location.search).get('post');
+    var s=slugNow();
     if(s)openPost(s,false);else if(reader.classList.contains('open'))closeReader(true);
   });
 
-  loadList().then(function(){
-    var s=new URLSearchParams(location.search).get('post');
-    if(s){openPost(s,false);}
-  });
+  /* old ?post=slug links move to the real page for that article */
+  var oldQ=new URLSearchParams(location.search).get('post');
+  if(oldQ&&!staticPost&&/^[a-z0-9-]+$/i.test(oldQ)){location.replace('/blog/'+oldQ+'/');return;}
+  if(staticPost){
+    /* the article is already in the HTML (so Google can read it): just wire up the reader */
+    $('scroller').inert=true;document.querySelector('.navbar').inert=true;reader.inert=false;
+    loadComments({id:document.body.getAttribute('data-post-id')});
+    var cl0=$('copyLink');if(cl0)cl0.addEventListener('click',function(){var ok=function(){cl0.innerHTML='<i class="fas fa-check"></i>';setTimeout(function(){cl0.innerHTML='<i class="fas fa-link"></i>';},1800);};if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(ok,function(){});});
+    loadList();
+  }else loadList().then(function(){var s=slugNow();if(s)openPost(s,false);});
 })();
 
 /* Deterrent: blocks right-click and the usual DevTools / view-source shortcuts. (Cannot fully prevent copying: browsers always receive the page.) */
