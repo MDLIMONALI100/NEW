@@ -1,0 +1,25 @@
+{
+ "_how_to_add": "Put the photo in images/photos/ named md-limon-ali-<what-it-shows>.jpg (or .webp/.png), add an entry below, push to main. The build makes /photos/ and the sitemap from this list. First photo = main photo of the page.",
+ "photos": [
+  {
+   "file": "md-limon-ali-web-developer-kushtia.webp",
+   "alt": "Md Limon Ali (Limon Dev), web developer",
+   "caption": "Md Limon Ali, also known as Limon Dev."
+  },
+  {
+   "file": "md-limon-ali-web-game-developer-kushtia-bangladesh.jpg",
+   "alt": "Md Limon Ali, web and game developer",
+   "caption": "Md Limon Ali, web and game developer."
+  },
+  {
+   "file": "md-limon-ali-portrait.png",
+   "alt": "Md Limon Ali portrait",
+   "caption": "Portrait of Md Limon Ali (mdlimonali)."
+  },
+  {
+   "file": "md-limon-ali-avatar.webp",
+   "alt": "Limon, Md Limon Ali profile photo",
+   "caption": "Limon - Md Limon Ali profile photo."
+  }
+ ]
+}
