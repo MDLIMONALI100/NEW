@@ -5,7 +5,7 @@
    2. pre-renders the project list on /work/ and the article list on /blog/
    3. writes one real page per published post (/blog/<slug>/), article first, with BlogPosting JSON-LD
    4. adds Person + ImageObject JSON-LD to /, /work/ and /blog/
-   4b. writes the stand-alone /photos/ page from photos/photos.json (not linked from the portfolio's menus)
+   4b. writes the /photos/ page from the page_photos table (admin → Photos page)
    5. rewrites sitemap.xml with an <image:image> entry for every image on every page
    Run:  node scripts/build-site.mjs   (the GitHub Action in .github/workflows/blog.yml runs it every hour) */
 import fs from 'node:fs';
@@ -209,6 +209,11 @@ const AVATAR = await local('/images/md-limon-ali-avatar.webp');
 const PORTRAIT = await local('/images/md-limon-ali-portrait.png');
 await local('/images/md-limon-ali-parfume-store-woocommerce.jpg');
 await local('/images/md-limon-ali-mail-merge-tracker.jpg');
+/* photos for /photos/ (admin → Photos page); null = could not load, so /photos/ is left as it is */
+let pagePhotos = null;
+try { pagePhotos = await rest('page_photos?select=image_url,alt,caption&order=sort_order.asc,created_at.desc'); }
+catch (e) { console.warn('  ! photos: could not load page_photos:', e.message); }
+for (const p of pagePhotos || []) await local(p.image_url, p.alt);
 
 /* the map: kept for the next build, and loaded by the site so images added in the admin show from mdlimonali.com */
 const sorted = Object.fromEntries(Object.entries(imap).sort(([a], [b]) => a.localeCompare(b)));
@@ -390,20 +395,18 @@ for (const f of ['index.html', 'work/index.html', 'blog/index.html', 'contact/in
 }
 
 /* =============================== 4b. /photos/: a small stand-alone page of photos of Md Limon Ali =============================== */
-/* Made from photos/photos.json; files live in images/photos/ (or images/). A photo with "hidden": true is left out
-   (page, JSON-LD and sitemap). The page reuses the Contact page's shell (nav, rails, fonts, colours) so it matches the
-   site; it is not in the main menu. Google finds it through sitemap.xml and the Photos link on the Contact page. */
+/* Made from the page_photos table (admin → Photos page: upload, hide, delete, main photo). Hidden photos are not
+   returned by the public API, so they are left out of the page, JSON-LD and sitemap. Every photo is copied to /images/
+   under its SEO name like the rest of the site. The page reuses the Contact page's shell (nav, rails, fonts, colours)
+   so it matches the site; it is not in the main menu. Google finds it through sitemap.xml and the Photos link on Contact. */
 function buildPhotos() {
-  const LIST = 'photos/photos.json';
-  if (!fs.existsSync(path.join(ROOT, LIST))) return;
-  const list = (JSON.parse(read(LIST)).photos || []).filter((p) => p && p.file && !p.hidden);
+  if (!pagePhotos) return;
   const shots = [];
-  for (const p of list) {
-    const rel = ['images/photos/', 'images/'].map((d) => d + p.file).find((f) => fs.existsSync(path.join(ROOT, f)));
-    if (!rel) { console.warn('  ! photo not found:', p.file); continue; }
-    const { w, h } = size(fs.readFileSync(path.join(ROOT, rel)));
+  for (const p of pagePhotos) {
     const alt = altFor(String(p.alt || '').trim(), 'Md Limon Ali');
-    shots.push({ src: '/' + rel, loc: `${SITE}/${rel}`, w: w || 1200, h: h || 1500, alt, caption: String(p.caption || alt).trim() });
+    const r = pic(p.image_url);
+    if (!r) continue;
+    shots.push({ src: r.src, loc: r.loc, w: r.w, h: r.h, alt, caption: String(p.caption || alt).trim() });
   }
   if (!shots.length) return;
   const u = `${SITE}/photos/`;

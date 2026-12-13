@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['scripts/**', '.github/workflows/blog.yml', 'photos/photos.json', 'images/photos/**']
+    paths: ['scripts/**', '.github/workflows/blog.yml']
 permissions:
   contents: write
 concurrency: blog-build

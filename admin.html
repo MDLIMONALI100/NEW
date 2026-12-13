@@ -227,6 +227,11 @@ input[type=file]{padding:10px;background:var(--soft-bg);border-style:dashed}
 .g-actions{display:flex;gap:6px;padding:8px}
 .g-actions .mini{flex:1;padding:7px 4px}
 .g-actions .mini.del{flex:0 0 38px}
+.pp-gallery{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.pp-gallery .g-thumb img{object-fit:cover;object-position:center}
+.pp-gallery .g-item.is-hidden{opacity:.55}
+.pp-gallery .g-actions .mini.del{flex:1}
+.pp-cap{padding:8px 10px 0;font-size:.72rem;line-height:1.35;color:var(--soft)}
 
 /* modal (project form) */
 .overlay{position:fixed;inset:0;z-index:100;background:rgba(42,39,30,.5);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:18px}
@@ -363,6 +368,7 @@ input[type=file]{padding:10px;background:var(--soft-bg);border-style:dashed}
       <button class="nav" data-view="skills"><i class="fas fa-screwdriver-wrench"></i>Skills</button>
       <button class="nav" data-view="background"><i class="fas fa-graduation-cap"></i>Background</button>
       <button class="nav" data-view="social"><i class="fas fa-share-nodes"></i>Social links</button>
+      <button class="nav" data-view="pphotos"><i class="fas fa-image-portrait"></i>Photos page</button>
       <div class="grp">Branding</div>
       <button class="nav" data-view="photo"><i class="fas fa-camera"></i>Profile photo</button>
       <button class="nav" data-view="fav"><i class="fas fa-star"></i>Site icon</button>
@@ -413,7 +419,8 @@ input[type=file]{padding:10px;background:var(--soft-bg);border-style:dashed}
           <button class="edit-card" data-view="services"><span class="ic"><i class="fas fa-briefcase"></i></span><b>Services</b><span>The heading, intro and service cards.</span><em>Edit →</em></button>
           <button class="edit-card" data-view="skills"><span class="ic"><i class="fas fa-screwdriver-wrench"></i></span><b>Skills</b><span>The skill pills: add, remove or reorder your tools.</span><em>Edit →</em></button>
           <button class="edit-card" data-view="background"><span class="ic"><i class="fas fa-graduation-cap"></i></span><b>Background</b><span>Experience, education, certification and languages.</span><em>Edit →</em></button>
-          <button class="edit-card" data-view="social"><span class="ic"><i class="fas fa-share-nodes"></i></span><b>Social links</b><span>Your social media profiles: side icons, front page icons and the “Find me online” cards.</span><em>Edit →</em></button>
+          <button class="edit-card" data-view="social"><span class="ic"><i class="fas fa-share-nodes"></i></span><b>Social links</b><span>Your social media profiles: the side icons and the icons on the front page.</span><em>Edit →</em></button>
+          <button class="edit-card" data-view="pphotos"><span class="ic"><i class="fas fa-image-portrait"></i></span><b>Photos page</b><span>Upload, hide or delete the photos of you on mdlimonali.com/photos/.</span><em>Edit →</em></button>
           <button class="edit-card" data-view="photo"><span class="ic"><i class="fas fa-camera"></i></span><b>Profile photo</b><span>The cut-out photo on your front page.</span><em>Change →</em></button>
           <button class="edit-card" data-view="fav"><span class="ic"><i class="fas fa-star"></i></span><b>Site icon</b><span>The small icon in the browser tab.</span><em>Change →</em></button>
         </div>
@@ -519,6 +526,26 @@ input[type=file]{padding:10px;background:var(--soft-bg);border-style:dashed}
         <div class="card">
           <div class="card-head"><div><h3>Saved photos</h3><p>Tap “Use” to switch back to an earlier one.</p></div></div>
           <div class="gallery" id="gallery"><div class="empty">Loading…</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PHOTOS PAGE (/photos/) ===== -->
+    <section class="view" id="view-pphotos">
+      <div class="page-head"><div><h2>Photos page</h2><p>Photos of you on <a href="/photos/" target="_blank" rel="noopener">mdlimonali.com/photos/</a>, made for Google Images. Changes go live at the next site build (within an hour).</p></div></div>
+      <div class="grid2 keep" style="align-items:start">
+        <div class="card">
+          <div class="card-head"><div><h3>Upload photos</h3><p>Choose one or more photos. Real, different photos of you work best.</p></div></div>
+          <label for="ppFile">Photos</label>
+          <input type="file" id="ppFile" accept="image/*" multiple>
+          <label for="ppAlt" style="margin-top:14px">What the photos show (their description for Google)</label>
+          <input type="text" id="ppAlt" maxlength="120" placeholder="e.g. Md Limon Ali (Limon Dev) working on a laptop">
+          <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn btn-primary" id="ppUpload">Upload</button><button type="button" class="btn btn-ghost" id="ppPick"><i class="fas fa-images"></i>Add from library</button></div>
+          <div class="form-msg" id="ppMsg" role="alert"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h3>Photos on the page</h3><p>The first one is the page's main photo (★ to change it). Hide (eye) a photo that looks like another one; the bin deletes it for good.</p></div></div>
+          <div class="gallery pp-gallery" id="ppGallery"><div class="empty">Loading…</div></div>
         </div>
       </div>
     </section>
@@ -697,7 +724,7 @@ $('navLogout').addEventListener('click',doLogout);
 $('mLogout').addEventListener('click',doLogout);
 
 /* ---------- navigation (one page per part of the site) ---------- */
-const VIEWS=['dash','projects','blog','comments','face','front','services','skills','background','social','photo','fav','library'];
+const VIEWS=['dash','projects','blog','comments','face','front','services','skills','background','social','pphotos','photo','fav','library'];
 function showView(name,quiet){
   if(!VIEWS.includes(name))name='dash';
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));
@@ -709,6 +736,7 @@ function showView(name,quiet){
   if(name!=='face'&&window.FaceLock)FaceLock.stop();
   if(name==='face'&&window.FaceLock)FaceLock.refresh();
   if(name==='photo')openPhotoView();
+  if(name==='pphotos')loadPagePhotos();
   if(name==='fav')openFavView();
   if(name==='library')loadLibrary();
   window.scrollTo({top:0});
@@ -1096,6 +1124,79 @@ $('photoPick').addEventListener('click',async()=>{
     const {error:rpcErr}=await sb.rpc('set_active_photo',{photo_id:row.id});if(rpcErr)throw rpcErr;
     activePhoto={...row,is_active:true};applyPhoto(url);$('photoPreview').src=url;toast('Profile photo updated ✓');loadPhotos();
   }catch(err){m.className='form-msg err';m.textContent=err.message||'Something went wrong';}
+});
+
+/* ---------- photos page (/photos/): table page_photos; the hourly build turns it into the page + sitemap ---------- */
+let pphotos=[];
+const ppDefaultAlt='Md Limon Ali (Limon Dev)';
+async function loadPagePhotos(){
+  const {data,error}=await sb.from('page_photos').select('*').order('sort_order',{ascending:true}).order('created_at',{ascending:false});
+  if(error){$('ppGallery').replaceChildren(el('div','empty',error.message));return;}
+  pphotos=data||[];renderPagePhotos();
+}
+function renderPagePhotos(){
+  const g=$('ppGallery');g.replaceChildren();
+  if(!pphotos.length){g.appendChild(el('div','empty','No photos yet. Upload some on the left.'));return;}
+  const main=pphotos.find(p=>!p.hidden);
+  const btn=(icon,title,fn,cls)=>{const b=el('button','mini'+(cls?' '+cls:''));b.type='button';b.title=title;b.setAttribute('aria-label',title);b.appendChild(el('i','fas '+icon));b.addEventListener('click',fn);return b;};
+  pphotos.forEach(ph=>{
+    const it=el('div','g-item'+(ph===main?' active':'')+(ph.hidden?' is-hidden':''));
+    const th=el('div','g-thumb');
+    const im=document.createElement('img');im.src=ph.image_url;im.alt=ph.alt||'';im.loading='lazy';th.appendChild(im);
+    if(ph===main)th.appendChild(el('span','pill live g-badge','Main'));
+    else if(ph.hidden)th.appendChild(el('span','pill g-badge','Hidden'));
+    const act=el('div','g-actions');
+    act.append(
+      btn('fa-star','Make this the main photo',()=>ppSave(ph,{sort_order:Math.min(...pphotos.map(p=>p.sort_order))-1,hidden:false},'Main photo set ✓')),
+      btn(ph.hidden?'fa-eye':'fa-eye-slash',ph.hidden?'Show on the page':'Hide from the page',()=>ppSave(ph,{hidden:!ph.hidden},ph.hidden?'Photo shown ✓':'Photo hidden ✓')),
+      btn('fa-pen','Edit description',()=>{const v=prompt('What does this photo show? (its description for Google)',ph.alt||ppDefaultAlt);if(v===null)return;const a=v.trim()||ppDefaultAlt;ppSave(ph,{alt:a,caption:a},'Description saved ✓');}),
+      btn('fa-trash','Delete photo',()=>ppDelete(ph),'del'));
+    it.append(th,el('div','pp-cap',ph.alt||''),act);g.appendChild(it);
+  });
+}
+async function ppSave(ph,patch,msg){
+  const {error}=await sb.from('page_photos').update(patch).eq('id',ph.id);
+  if(error)return toast(error.message,true);
+  toast(msg);loadPagePhotos();
+}
+async function ppDelete(ph){
+  if(!confirm('Delete this photo from the Photos page permanently?'))return;
+  const {error}=await sb.from('page_photos').delete().eq('id',ph.id);
+  if(error)return toast(error.message,true);
+  if(ph.storage_path)await sb.storage.from('images').remove([ph.storage_path]);
+  toast('Photo deleted');loadPagePhotos();
+}
+const ppNext=()=>Math.max(0,...pphotos.map(p=>p.sort_order))+1;
+$('ppUpload').addEventListener('click',async()=>{
+  const files=[...$('ppFile').files],m=$('ppMsg'),b=$('ppUpload');
+  m.className='form-msg';m.textContent='';
+  if(!files.length){m.className='form-msg err';m.textContent='Please choose at least one photo.';return;}
+  const alt=$('ppAlt').value.trim()||ppDefaultAlt;
+  b.disabled=true;let done=0;
+  try{
+    const start=ppNext();
+    for(const f of files){
+      b.textContent='Uploading '+(done+1)+' of '+files.length+'…';
+      const blob=await resizeImage(f,1600,.85);
+      const path=seoPath('photos',alt,'jpg');
+      const {error:upErr}=await sb.storage.from('images').upload(path,blob,{contentType:'image/jpeg'});
+      if(upErr)throw upErr;
+      const image_url=sb.storage.from('images').getPublicUrl(path).data.publicUrl;
+      const {error:insErr}=await sb.from('page_photos').insert({image_url,storage_path:path,alt,caption:alt,sort_order:start+done});
+      if(insErr)throw insErr;
+      done++;
+    }
+    $('ppFile').value='';$('ppAlt').value='';
+    toast(done+(done>1?' photos':' photo')+' added ✓ Live within an hour');
+  }catch(err){m.className='form-msg err';m.textContent=(done?done+' uploaded, then: ':'')+(err.message||'Something went wrong');}
+  b.disabled=false;b.textContent='Upload';loadPagePhotos();
+});
+$('ppPick').addEventListener('click',async()=>{
+  const url=await pickImage();if(!url)return;
+  const alt=$('ppAlt').value.trim()||ppDefaultAlt;
+  const {error}=await sb.from('page_photos').insert({image_url:url,alt,caption:alt,sort_order:ppNext()});
+  if(error)return toast(error.message,true);
+  toast('Photo added ✓ Live within an hour');loadPagePhotos();
 });
 
 /* ---------- site icon (favicon) ---------- */
