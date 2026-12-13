@@ -1,5 +1,6 @@
 {
  "_how_to_add": "Put the photo in images/photos/ named md-limon-ali-<what-it-shows>.jpg (or .webp/.png), add an entry below, push to main. The build makes /photos/ and the sitemap from this list. First photo = main photo of the page.",
+ "_how_to_hide": "To hide a photo (for example one that looks the same as another), add \"hidden\": true to its entry. It disappears from the page and the sitemap; the file stays. To remove it for good, delete its entry (and the file in images/photos/).",
  "photos": [
   {
    "file": "md-limon-ali-web-developer-kushtia.webp",
@@ -14,7 +15,8 @@
   {
    "file": "md-limon-ali-portrait.png",
    "alt": "Md Limon Ali portrait",
-   "caption": "Portrait of Md Limon Ali (mdlimonali)."
+   "caption": "Portrait of Md Limon Ali (mdlimonali).",
+   "hidden": true
   },
   {
    "file": "md-limon-ali-avatar.webp",
