@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Admin — Limon.dev</title>
-<link rel="icon" type="image/png" href="profile.png">
+<link rel="icon" type="image/png" href="images/md-limon-ali-portrait.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#F3F1E1">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -319,7 +319,7 @@ input[type=file]{padding:10px;background:var(--soft-bg);border-style:dashed}
 <!-- ======================= LOGIN ======================= -->
 <div id="loginView" class="hidden">
   <div class="login-card">
-    <div class="avatar"><img data-photo src="profile.png" alt="Md Limon Ali" onerror="this.replaceWith(document.createTextNode('ML'))"></div>
+    <div class="avatar"><img data-photo src="images/md-limon-ali-portrait.png" alt="Md Limon Ali" onerror="this.replaceWith(document.createTextNode('ML'))"></div>
     <h1>Welcome back, Limon</h1>
     <p class="sub">Sign in to manage your portfolio.</p>
     <form id="loginForm">
@@ -338,7 +338,7 @@ input[type=file]{padding:10px;background:var(--soft-bg);border-style:dashed}
 <div class="app hidden" id="app">
 
   <div class="mbar">
-    <span class="avwrap"><span class="avatar"><img data-photo src="profile.png" alt="Md Limon Ali" onerror="this.replaceWith(document.createTextNode('ML'))"></span></span>
+    <span class="avwrap"><span class="avatar"><img data-photo src="images/md-limon-ali-portrait.png" alt="Md Limon Ali" onerror="this.replaceWith(document.createTextNode('ML'))"></span></span>
     <div><b>Md Limon Ali</b><span class="signed">● Signed in</span><span class="em" id="whoM"></span></div>
     <button class="mini" id="mLogout"><i class="fas fa-right-from-bracket"></i>Sign out</button>
   </div>
@@ -347,7 +347,7 @@ input[type=file]{padding:10px;background:var(--soft-bg);border-style:dashed}
   <button class="mtoggle" id="mtoggle" aria-expanded="false" aria-controls="sidemenu"><i class="fas fa-bars"></i><span class="cur" id="mcur">Dashboard</span><i class="fas fa-chevron-down chev"></i></button>
   <aside class="side" id="sidemenu">
     <button class="usercard" data-view="photo" title="Change profile photo">
-      <span class="avwrap"><span class="avatar"><img data-photo src="profile.png" alt="" onerror="this.replaceWith(document.createTextNode('ML'))"></span></span>
+      <span class="avwrap"><span class="avatar"><img data-photo src="images/md-limon-ali-portrait.png" alt="" onerror="this.replaceWith(document.createTextNode('ML'))"></span></span>
       <div><b>Md Limon Ali</b><span id="who">Signed in</span></div>
     </button>
     <nav aria-label="Main">
@@ -499,7 +499,7 @@ input[type=file]{padding:10px;background:var(--soft-bg);border-style:dashed}
       <div class="grid2 keep" style="align-items:start">
         <div class="card">
           <div class="card-head"><div><h3>Current photo</h3><p>Best results: a transparent PNG cut-out (background removed).</p></div></div>
-          <div class="photo-stage"><div class="photo-circle"><img id="photoPreview" src="profile.png" alt="Preview"></div></div>
+          <div class="photo-stage"><div class="photo-circle"><img id="photoPreview" src="images/md-limon-ali-portrait.png" alt="Preview"></div></div>
           <label for="photoFile">Upload a new photo</label>
           <input type="file" id="photoFile" accept="image/*">
           <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn btn-primary" id="photoUpload">Upload &amp; use</button><button type="button" class="btn btn-ghost" id="photoPick"><i class="fas fa-images"></i>Choose from library</button></div>
@@ -519,8 +519,8 @@ input[type=file]{padding:10px;background:var(--soft-bg);border-style:dashed}
         <div class="card">
           <div class="card-head"><div><h3>Current icon</h3><p>A simple square image, like a logo or letter, works best.</p></div></div>
           <div class="fav-stage">
-            <div class="fav-tab"><img id="favTabImg" src="profile.png" alt=""><span>Md Limon Ali — Web Developer</span></div>
-            <div class="fav-big"><img id="favBigImg" src="profile.png" alt="Preview"></div>
+            <div class="fav-tab"><img id="favTabImg" src="images/md-limon-ali-portrait.png" alt=""><span>Md Limon Ali — Web Developer</span></div>
+            <div class="fav-big"><img id="favBigImg" src="images/md-limon-ali-portrait.png" alt="Preview"></div>
           </div>
           <label for="favFile">Upload a new icon</label>
           <input type="file" id="favFile" accept="image/*">
@@ -570,6 +570,8 @@ input[type=file]{padding:10px;background:var(--soft-bg);border-style:dashed}
       <input type="file" id="image" accept="image/*">
       <button type="button" class="btn btn-ghost pickbtn" id="projPick"><i class="fas fa-images"></i>Choose from library</button>
       <img id="preview" alt="Preview">
+      <label for="image_alt">Image alt text <span style="font-weight:400;color:var(--soft)">(helps Google Images; left empty it becomes “Md Limon Ali - Title”)</span></label>
+      <input id="image_alt" maxlength="160" placeholder="Md Limon Ali - describe the screenshot">
       <div class="row">
         <button type="button" class="btn btn-ghost" id="cancelBtn">Cancel</button>
         <button type="submit" class="btn btn-primary" id="saveBtn">Save project</button>
@@ -590,7 +592,7 @@ input[type=file]{padding:10px;background:var(--soft-bg);border-style:dashed}
       <label for="bExcerpt">Short summary (shown in the list and in Google) <span id="bExcerptCount" style="font-weight:400;color:var(--soft)"></span></label><textarea id="bExcerpt" maxlength="200" style="min-height:70px"></textarea>
       <div class="two">
         <div><label for="bTags">Topics (comma separated)</label><input id="bTags" placeholder="Shopify, WordPress, SEO"></div>
-        <div><label for="bAlt">Cover image description</label><input id="bAlt" maxlength="140" placeholder="Describe the image for screen readers"></div>
+        <div><label for="bAlt">Cover image alt text</label><input id="bAlt" maxlength="160" placeholder="Left empty: Md Limon Ali - article title"></div>
       </div>
       <label for="bImage">Cover image <span id="bImgHint" style="font-weight:400;color:var(--soft)">(optional, wide 16:9 looks best)</span></label>
       <input type="file" id="bImage" accept="image/*">
@@ -791,7 +793,7 @@ function openModal(p){
   editing=p||null;pickedUrl=null;$('projForm').reset();$('preview').style.display='none';$('saveMsg').textContent='';
   if(p){
     $('title').value=p.title||'';$('subtitle').value=p.subtitle||'';$('description').value=p.description||'';
-    $('platform').value=p.platform||'WordPress';$('url').value=p.url||'';$('sort_order').value=p.sort_order||0;
+    $('platform').value=p.platform||'WordPress';$('url').value=p.url||'';$('sort_order').value=p.sort_order||0;$('image_alt').value=p.image_alt||'';
     $('formTitle').textContent='Edit project';$('imgHint').textContent='(leave empty to keep current image)';
     if(p.image_url){$('preview').src=p.image_url;$('preview').style.display='block';}
   }else{
@@ -813,6 +815,13 @@ $('image').addEventListener('change',()=>{
   else if(editing&&editing.image_url){p.src=editing.image_url;}
   else p.style.display='none';
 });
+/* SEO file names for every upload: md-limon-ali-<slug of the title or file name>-<short id>.<ext>
+   (the hourly site build then copies the image to mdlimonali.com/images/ under the same name) */
+function seoPath(folder,name,ext){
+  const words=MD.slugify(String(name||'').replace(/\.[a-z0-9]{2,5}$/i,'')).replace(/^md-limon-ali-?/,'').split('-').filter(Boolean).slice(0,8).join('-').slice(0,60).replace(/-+$/,'')||'image';
+  const id=(crypto.getRandomValues?Array.from(crypto.getRandomValues(new Uint8Array(4)),b=>(b%36).toString(36)).join(''):Math.random().toString(36).slice(2,6))+Date.now().toString(36).slice(-2);
+  return folder+'/md-limon-ali-'+words+'-'+id+'.'+ext;
+}
 function resizeImage(file,maxW=1400,quality=.82){
   return new Promise((res,rej)=>{
     const img=new Image(),url=URL.createObjectURL(file);
@@ -835,14 +844,15 @@ $('projForm').addEventListener('submit',async e=>{
     let image_url=pickedUrl||(editing?editing.image_url:null);
     if(file){
       const blob=await resizeImage(file);
-      const path='projects/'+Date.now()+'.jpg';
+      const path=seoPath('projects',$('title').value||file.name,'jpg');
       const {error:upErr}=await sb.storage.from('images').upload(path,blob,{contentType:'image/jpeg'});
       if(upErr)throw upErr;
       image_url=sb.storage.from('images').getPublicUrl(path).data.publicUrl;
     }
     const row={
       title:$('title').value.trim(),subtitle:$('subtitle').value.trim(),description:$('description').value.trim(),
-      platform:$('platform').value,url:$('url').value.trim(),sort_order:parseInt($('sort_order').value)||0,image_url
+      platform:$('platform').value,url:$('url').value.trim(),sort_order:parseInt($('sort_order').value)||0,image_url,
+      image_alt:MD.altFor($('image_alt').value,$('title').value)
     };
     const q=editing?sb.from('projects').update(row).eq('id',editing.id):sb.from('projects').insert(row);
     const {error}=await q;if(error)throw error;
@@ -884,7 +894,7 @@ function renderBlog(){
         const {error}=await sb.from('blog_posts').delete().eq('id',p.id);
         if(error)return toast(error.message,true);toast('Article deleted');loadBlog();})
     );
-    if(p.published){const v=el('a','mini');v.href='blog/post/?slug='+encodeURIComponent(p.slug);v.target='_blank';v.rel='noopener';v.append(el('i','fas fa-arrow-up-right-from-square'),document.createTextNode('View'));act.prepend(v);}
+    if(p.published){const v=el('a','mini');v.href='/blog/'+encodeURIComponent(p.slug)+'/';v.target='_blank';v.rel='noopener';v.append(el('i','fas fa-arrow-up-right-from-square'),document.createTextNode('View'));act.prepend(v);}
     row.append(th,info,act);box.appendChild(row);
   });
 }
@@ -925,14 +935,14 @@ $('blogForm').addEventListener('submit',async e=>{
   try{
     let cover_url=pickedBlogUrl||(editingPost?editingPost.cover_url:null);
     if(file){
-      const blob=await resizeImage(file,1600,.84),path='blog/'+Date.now()+'.jpg';
+      const blob=await resizeImage(file,1600,.84),path=seoPath('blog',$('bTitle').value||file.name,'jpg');
       const {error:upErr}=await sb.storage.from('images').upload(path,blob,{contentType:'image/jpeg'});if(upErr)throw upErr;
       cover_url=sb.storage.from('images').getPublicUrl(path).data.publicUrl;
     }
     const pub=$('bPublished').checked;
     const row={
       title:$('bTitle').value.trim(),slug:$('bSlug').value.trim(),excerpt:$('bExcerpt').value.trim()||null,content:$('bContent').value,
-      cover_url,cover_alt:$('bAlt').value.trim()||null,
+      cover_url,cover_alt:cover_url?MD.altFor($('bAlt').value,$('bTitle').value):($('bAlt').value.trim()||null),
       tags:$('bTags').value.split(',').map(t=>t.trim()).filter(Boolean).slice(0,8),published:pub
     };
     if(pub&&!(editingPost&&editingPost.published_at))row.published_at=new Date().toISOString();
@@ -986,7 +996,7 @@ async function loadActivePhoto(){
 }
 function openPhotoView(){
   $('photoFile').value='';$('photoMsg').textContent='';
-  $('photoPreview').src=activePhoto?activePhoto.image_url:'profile.png';
+  $('photoPreview').src=activePhoto?activePhoto.image_url:'images/md-limon-ali-portrait.png';
   loadPhotos();
 }
 async function loadPhotos(){
@@ -1041,7 +1051,7 @@ function resizeKeepAlpha(file,maxW=720){
 $('photoFile').addEventListener('change',()=>{
   const f=$('photoFile').files[0];
   if(f)$('photoPreview').src=URL.createObjectURL(f);
-  else $('photoPreview').src=activePhoto?activePhoto.image_url:'profile.png';
+  else $('photoPreview').src=activePhoto?activePhoto.image_url:'images/md-limon-ali-portrait.png';
 });
 $('photoUpload').addEventListener('click',async()=>{
   const f=$('photoFile').files[0],m=$('photoMsg'),btn=$('photoUpload');
@@ -1051,7 +1061,7 @@ $('photoUpload').addEventListener('click',async()=>{
   try{
     const blob=await resizeKeepAlpha(f);
     const ext=blob.type==='image/webp'?'webp':'png';
-    const path='profile/'+Date.now()+'.'+ext;
+    const path=seoPath('profile','web developer kushtia profile photo',ext);
     const {error:upErr}=await sb.storage.from('images').upload(path,blob,{contentType:blob.type});
     if(upErr)throw upErr;
     const image_url=sb.storage.from('images').getPublicUrl(path).data.publicUrl;
@@ -1085,7 +1095,7 @@ async function loadActiveFav(){
 }
 function openFavView(){
   $('favFile').value='';$('favMsg').textContent='';
-  setFavPreview(activeFav?activeFav.image_url:(activePhoto?activePhoto.image_url:'profile.png'));
+  setFavPreview(activeFav?activeFav.image_url:(activePhoto?activePhoto.image_url:'images/md-limon-ali-portrait.png'));
   loadFavs();
 }
 async function loadFavs(){
@@ -1138,7 +1148,7 @@ function squareIcon(file,size=256){
 $('favFile').addEventListener('change',()=>{
   const f=$('favFile').files[0];
   if(f)setFavPreview(URL.createObjectURL(f));
-  else setFavPreview(activeFav?activeFav.image_url:'profile.png');
+  else setFavPreview(activeFav?activeFav.image_url:'images/md-limon-ali-portrait.png');
 });
 $('favUpload').addEventListener('click',async()=>{
   const f=$('favFile').files[0],m=$('favMsg'),btn=$('favUpload');
@@ -1147,7 +1157,7 @@ $('favUpload').addEventListener('click',async()=>{
   btn.disabled=true;btn.textContent='Uploading…';
   try{
     const blob=await squareIcon(f);
-    const path='favicon/'+Date.now()+'.png';
+    const path=seoPath('favicon','site icon','png');
     const {error:upErr}=await sb.storage.from('images').upload(path,blob,{contentType:'image/png'});
     if(upErr)throw upErr;
     const image_url=sb.storage.from('images').getPublicUrl(path).data.publicUrl;
@@ -1165,7 +1175,7 @@ $('favPick').addEventListener('click',async()=>{
   const m=$('favMsg');m.className='form-msg';m.textContent='Making icon…';
   try{
     const blob=await squareIcon(await (await fetch(url)).blob());
-    const path='favicon/'+Date.now()+'.png';
+    const path=seoPath('favicon','site icon','png');
     const {error:upErr}=await sb.storage.from('images').upload(path,blob,{contentType:'image/png'});if(upErr)throw upErr;
     const image_url=sb.storage.from('images').getPublicUrl(path).data.publicUrl;
     const {data:row,error:insErr}=await sb.from('favicons').insert({image_url,storage_path:path,is_active:false}).select().single();if(insErr)throw insErr;
@@ -1395,7 +1405,7 @@ $('libRefresh').addEventListener('click',loadLibrary);
 async function uploadToLibrary(file){
   const blob=await resizeKeepAlpha(file,1600);
   const slug=(file.name||'image').replace(/\.[^.]+$/,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'image';
-  const path='library/'+Date.now()+'-'+slug+'.webp';
+  const path=seoPath('library',slug,'webp');
   const {error}=await sb.storage.from('images').upload(path,blob,{contentType:'image/webp'});
   if(error)throw error;
   return {path,url:sb.storage.from('images').getPublicUrl(path).data.publicUrl};

@@ -9,7 +9,7 @@
     var codes=[];
     t=t.replace(/`([^`]+)`/g,function(_,c){codes.push(c);return '\u0000'+(codes.length-1)+'\u0000';});
     t=esc(t);
-    t=t.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g,function(_,a,u){return /^https?:\/\//i.test(u.replace(/&amp;/g,'&'))?'<img src="'+u+'" alt="'+a+'" loading="lazy" decoding="async">':'';});
+    t=t.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g,function(_,a,u){return /^https?:\/\//i.test(u.replace(/&amp;/g,'&'))?'<img src="'+u+'" alt="'+altFor(a)+'" loading="lazy" decoding="async">':'';});
     t=t.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,function(_,a,u){var url=safeUrl(u.replace(/&amp;/g,'&'));var ext=/^https?:/i.test(url);return '<a href="'+esc(url)+'"'+(ext?' target="_blank" rel="noopener noreferrer"':'')+'>'+a+'</a>';});
     t=t.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*])\*([^*\s][^*]*)\*/g,'$1<em>$2</em>');
     return t.replace(/\u0000(\d+)\u0000/g,function(_,i){return '<code>'+esc(codes[+i])+'</code>';});
@@ -33,7 +33,14 @@
     flush();
     return {html:out.join('\n'),headings:heads};
   }
-  var api={render:render,slugify:slugify,esc:esc,
+  /* image alt text that always names the author: "Md Limon Ali - <description or title>" */
+  function altFor(alt,title){
+    var a=String(alt||'').trim().replace(/^["'“”]+|["'“”]+$/g,'').trim();
+    if(!a)a=String(title||'').trim();
+    if(!a)return 'Md Limon Ali';
+    return /md\.?\s*limon\s*ali/i.test(a)?a:'Md Limon Ali - '+a;
+  }
+  var api={render:render,slugify:slugify,esc:esc,altFor:altFor,
     readingTime:function(src){var w=String(src||'').trim().split(/\s+/).filter(Boolean).length;return Math.max(1,Math.round(w/200));}};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.MD=api;
 })(typeof window!=='undefined'?window:globalThis);

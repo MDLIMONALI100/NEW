@@ -88,18 +88,21 @@ if(form)form.addEventListener('submit',async e=>{
   const sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
   const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const safeUrl=u=>/^https?:\/\//i.test(u)?u:'#';
-  /* active profile photo (managed from admin.html); falls back to profile.png */
+  /* images uploaded in the admin are copied to mdlimonali.com/images/ with SEO names (scripts/build-site.mjs); use the copy when there is one */
+  const M=u=>(window.IMG_MAP&&u&&window.IMG_MAP[u])||u;
+  const A=(a,t)=>window.MD&&MD.altFor?MD.altFor(a,t):(a||t||'');
+  /* active profile photo (managed from admin.html); falls back to the static photo */
   (async function(){
     try{
       const {data}=await sb.from('profile_photos').select('image_url').eq('is_active',true).order('created_at',{ascending:false}).limit(1);
       if(!data||!data[0]||!data[0].image_url)return;
-      const url=data[0].image_url,pre=new Image();
+      const url=M(data[0].image_url),pre=new Image();
       pre.onload=function(){
         const h=document.getElementById('heroPhoto');if(h)h.src=url;
         if(!document.documentElement.dataset.fav)document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(function(l){l.href=url;});
       };
       pre.src=url;
-    }catch(e){/* keep profile.png */}
+    }catch(e){/* keep the static photo */}
   })();
   /* editable text (managed from admin.html): front page, services, background */
   (async function(){
@@ -153,7 +156,7 @@ if(form)form.addEventListener('submit',async e=>{
     try{
       const {data}=await sb.from('favicons').select('image_url').eq('is_active',true).order('created_at',{ascending:false}).limit(1);
       if(!data||!data[0]||!data[0].image_url)return;
-      const url=data[0].image_url,pre=new Image();
+      const url=M(data[0].image_url),pre=new Image();
       pre.onload=function(){
         document.documentElement.dataset.fav='1';
         document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(function(l){l.href=url;});
@@ -174,9 +177,10 @@ if(form)form.addEventListener('submit',async e=>{
       list.querySelectorAll('.proj-row').forEach(r=>{if(!data.some(p=>String(p.id)===r.dataset.id))r.remove();});
       data.forEach(p=>{
         let row=list.querySelector('[data-id="'+p.id+'"]');
-        if(row){const im=row.querySelector('img');if(im&&p.image_url&&/^https?:/.test(p.image_url)&&im.getAttribute('src')!==p.image_url)im.src=p.image_url;list.appendChild(row);return;}
+        const src=M(p.image_url),alt=A(p.image_alt,p.title);
+        if(row){const im=row.querySelector('img');if(im&&src&&/^(https?:|\/)/.test(src)&&im.getAttribute('src')!==src)im.src=src;if(im)im.alt=alt;list.appendChild(row);return;}
         row=document.createElement('article');row.className='proj-row';row.dataset.id=p.id;
-        row.innerHTML='<div class="proj-media" data-sr="up"><a class="proj-shot" href="'+esc(safeUrl(p.url))+'" target="_blank" rel="noopener" aria-label="'+esc(p.title)+' (opens in a new tab)"><img src="'+esc(/^https?:/.test(p.image_url||'')?p.image_url:'/'+String(p.image_url||'').replace(/^\//,''))+'" alt="'+esc(p.title)+'" width="1280" height="720" loading="lazy" decoding="async" onerror="this.closest(\'.proj-shot\').classList.add(\'img-missing\')"><span class="proj-num"></span></a></div>'+
+        row.innerHTML='<div class="proj-media" data-sr="up"><a class="proj-shot" href="'+esc(safeUrl(p.url))+'" target="_blank" rel="noopener" aria-label="'+esc(p.title)+' (opens in a new tab)"><img src="'+esc(/^https?:/.test(src||'')?src:'/'+String(src||'').replace(/^\//,''))+'" alt="'+esc(alt)+'" width="1280" height="720" loading="lazy" decoding="async" onerror="this.closest(\'.proj-shot\').classList.add(\'img-missing\')"><span class="proj-num"></span></a></div>'+
           '<div class="proj-info" data-sr="up"><div class="proj-top"><span class="platform-tag">'+esc(p.platform)+'</span></div><h3>'+esc(p.title)+'</h3><p class="proj-sub">'+esc(calm(p.subtitle))+'</p><p class="proj-desc'+(long(p.description)?' proj-short':'')+'">'+esc(short(p.description))+'</p>'+
           (long(p.description)?'<div class="proj-more" id="pm-'+esc(p.id)+'"><div class="proj-more-in"><p class="proj-desc proj-full">'+esc(p.description)+'</p></div></div>':'')+
           '<div class="proj-actions"><a class="btn btn-primary" href="'+esc(safeUrl(p.url))+'" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square"></i>Visit live project<span class="sr-only"> (opens in a new tab)</span></a>'+
@@ -277,6 +281,8 @@ list.appendChild(row);
   if(!window.supabase||!window.MD)return;
   var SB='https://ppxloknpydrodtfclowh.supabase.co',KEY='sb_publishable_ZV4M9EtX3_1BcqTncOl3NA_nLKcX_lJ';
   var sbc=window.supabase.createClient(SB,KEY),esc=MD.esc,$=function(id){return document.getElementById(id);};
+  var M=function(u){return (window.IMG_MAP&&u&&window.IMG_MAP[u])||u;},abs=function(u){return u&&u.charAt(0)==='/'?location.origin+u:u;};
+  var calt=function(p){return MD.altFor(p.cover_alt,p.title);};
   var grid=$('blogGrid'),reader=$('reader'),body=$('readerBody'),posts=[],pushed=false,lastFocus=null;
   if(!grid||!reader)return;                                     /* the blog only lives on /blog/ */
   var COLS='id,slug,title,excerpt,cover_url,cover_alt,tags,published_at,created_at';
@@ -286,7 +292,7 @@ list.appendChild(row);
   var staticPost=document.body.getAttribute('data-static-post');
 
   function card(p,i){
-    var th=p.cover_url?'<img src="'+esc(p.cover_url)+'" alt="'+esc(p.cover_alt||p.title)+'" width="1280" height="720" loading="lazy" decoding="async">':'<div class="thumb-letter" aria-hidden="true">'+esc((p.title||'?').charAt(0))+'</div>';
+    var th=p.cover_url?'<img src="'+esc(M(p.cover_url))+'" alt="'+esc(calt(p))+'" width="1280" height="720" loading="lazy" decoding="async">':'<div class="thumb-letter" aria-hidden="true">'+esc((p.title||'?').charAt(0))+'</div>';
     var tag=(p.tags&&p.tags[0])?'<span class="platform-tag">'+esc(p.tags[0])+'</span>':'';
     return '<a class="project-card" data-sr="up" style="--sr-d:'+Math.min(i,6)*70+'ms" href="'+link(p)+'" data-post="'+esc(p.slug)+'">'+
       '<div class="project-thumb">'+th+'</div><div class="project-body"><div class="project-head"><span class="project-num">'+String(i+1).padStart(2,'0')+'</span><div><h3>'+esc(p.title)+'</h3><span class="project-sub">'+esc(fmt(p.published_at||p.created_at))+' · '+MD.readingTime(p.excerpt||'')+' min</span></div>'+tag+'</div>'+
@@ -338,9 +344,9 @@ list.appendChild(row);
       if(r.error||!p){showReader('<button class="reader-back" type="button" data-close><i class="fas fa-arrow-left"></i>All articles</button><h2 class="reader-title" id="readerTitle">Article not found</h2><p class="reader-lede">It may have been moved or unpublished.</p>');return;}
       var out=MD.render(p.content),date=p.published_at||p.created_at,url=location.origin+link(p);
       var desc=(p.excerpt||p.content.replace(/[#*`>\-\[\]()!]/g,' ').replace(/\s+/g,' ').trim()).slice(0,158);
-      setMeta(p.title+' | Md Limon Ali',desc,url,p.cover_url);
+      setMeta(p.title+' | Md Limon Ali',desc,url,abs(M(p.cover_url)));
       var ld=document.createElement('script');ld.type='application/ld+json';ld.id='post-ld';
-      ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'BlogPosting',headline:p.title,description:desc,image:p.cover_url?[p.cover_url]:undefined,datePublished:date,dateModified:p.updated_at||date,mainEntityOfPage:url,keywords:(p.tags||[]).join(', ')||undefined,author:{'@type':'Person',name:'Md Limon Ali',url:location.origin+'/'},publisher:{'@type':'Organization',name:'Md Limon Ali',logo:{'@type':'ImageObject',url:location.origin+'/profile.png'}},inLanguage:'en'}).replace(/</g,'\\u003c');
+      ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'BlogPosting',headline:p.title,description:desc,image:p.cover_url?[abs(M(p.cover_url))]:undefined,datePublished:date,dateModified:p.updated_at||date,mainEntityOfPage:url,keywords:(p.tags||[]).join(', ')||undefined,author:{'@type':'Person',name:'Md Limon Ali',url:location.origin+'/'},publisher:{'@type':'Person',name:'Md Limon Ali',logo:{'@type':'ImageObject',url:location.origin+'/images/md-limon-ali-portrait.png'}},inLanguage:'en'}).replace(/</g,'\\u003c');
       document.head.appendChild(ld);
       var enc=encodeURIComponent(url),t=encodeURIComponent(p.title);
       var more=posts.filter(function(x){return x.id!==p.id;}).slice(0,2);
@@ -348,8 +354,8 @@ list.appendChild(row);
         '<button class="reader-back" type="button" data-close><i class="fas fa-arrow-left"></i>All articles</button>'+
         '<div class="reader-tags">'+(p.tags||[]).map(function(x){return '<span class="platform-tag" style="margin-left:0">'+esc(x)+'</span>';}).join('')+'</div>'+
         '<h2 class="reader-title" id="readerTitle">'+esc(p.title)+'</h2>'+(p.excerpt?'<p class="reader-lede">'+esc(p.excerpt)+'</p>':'')+
-        '<div class="reader-by"><img src="/avatar.webp" alt="" width="44" height="44"><div><strong>Md Limon Ali</strong><span><time datetime="'+esc(date)+'">'+esc(fmt(date))+'</time> · '+MD.readingTime(p.content)+' min read</span></div></div>'+
-        (p.cover_url?'<figure class="reader-cover"><img src="'+esc(p.cover_url)+'" alt="'+esc(p.cover_alt||p.title)+'" width="1280" height="720" decoding="async"></figure>':'')+
+        '<div class="reader-by"><img src="/images/md-limon-ali-avatar.webp" alt="" width="44" height="44"><div><strong>Md Limon Ali</strong><span><time datetime="'+esc(date)+'">'+esc(fmt(date))+'</time> · '+MD.readingTime(p.content)+' min read</span></div></div>'+
+        (p.cover_url?'<figure class="reader-cover"><img src="'+esc(M(p.cover_url))+'" alt="'+esc(calt(p))+'" width="1280" height="720" decoding="async"></figure>':'')+
         '<div class="prose">'+out.html+'</div>'+
         '<div class="reader-share"><span>Share</span>'+
         '<a aria-label="Share on X (opens in a new tab)" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text='+t+'&url='+enc+'"><i class="fab fa-x-twitter"></i></a>'+
@@ -357,7 +363,7 @@ list.appendChild(row);
         '<a aria-label="Share on Facebook (opens in a new tab)" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u='+enc+'"><i class="fab fa-facebook-f"></i></a>'+
         '<a aria-label="Share on WhatsApp (opens in a new tab)" target="_blank" rel="noopener" href="https://wa.me/?text='+t+'%20'+enc+'"><i class="fab fa-whatsapp"></i></a>'+
         '<button type="button" id="copyLink" aria-label="Copy link"><i class="fas fa-link"></i></button></div>'+
-        '<div class="reader-author"><img src="/avatar.webp" alt="Md Limon Ali" width="68" height="68" loading="lazy"><div><strong>Written by Md Limon Ali</strong><p>Web developer in Kushtia, Bangladesh. I build Shopify stores, WordPress sites and custom web apps. <a href="#contact" data-close-contact>Work with me</a>.</p></div></div>'+
+        '<div class="reader-author"><img src="/images/md-limon-ali-avatar.webp" alt="Md Limon Ali, web and game developer in Kushtia, Bangladesh" width="68" height="68" loading="lazy"><div><strong>Written by Md Limon Ali</strong><p>Web &amp; game developer in Kushtia, Bangladesh. I build Shopify stores, WordPress sites, custom web apps and browser games. <a href="#contact" data-close-contact>Work with me</a>.</p></div></div>'+
         '<section class="comments" aria-labelledby="commentsH"><h3 id="commentsH">Comments <span id="commentCount"></span></h3><div id="commentList" aria-live="polite"><p class="comment-empty">Loading comments…</p></div>'+
         '<form id="commentForm" class="comment-form" novalidate><h4>Leave a comment</h4>'+
         '<label for="cmName">Your name</label><input id="cmName" name="author" maxlength="60" autocomplete="name" required>'+
