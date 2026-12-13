@@ -14,6 +14,7 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const MD = require('../assets/js/md.js');
+const SOCIAL = require('../assets/js/social.js');
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://mdlimonali.com';
 const SB = 'https://ppxloknpydrodtfclowh.supabase.co';
@@ -41,16 +42,34 @@ async function rest(q) {
   if (!r.ok) throw new Error(`Supabase ${q.split('?')[0]}: ${r.status} ${await r.text()}`);
   return r.json();
 }
-let posts, projects, photos;
+let posts, projects, photos, socialRows;
 try {
-  [posts, projects, photos] = await Promise.all([
+  [posts, projects, photos, socialRows] = await Promise.all([
     rest('blog_posts?select=*&published=eq.true&order=published_at.desc'),
     rest('projects?select=*&published=eq.true&order=sort_order.asc,created_at.desc'),
     rest('profile_photos?select=image_url&is_active=eq.true&order=created_at.desc&limit=1'),
+    rest('site_content?select=key,value&key=like.social_*'),
   ]);
 } catch (e) { console.error('Could not load content:', e.message); process.exit(1); }
 posts = posts.filter((p) => p.slug && /^[a-z0-9][a-z0-9-]*$/i.test(p.slug));
 if (!posts.length || !projects.length) { console.error('No published posts or projects returned; leaving the site untouched.'); process.exit(0); }
+
+/* =============================== 0. social links (admin → Social links) =============================== */
+const SOC = { ...SOCIAL.DEFAULTS };
+for (const r of socialRows) if (r.value !== null && r.value !== undefined) SOC[r.key] = r.value;
+const socialLinks = SOCIAL.clean(SOC.social_links);
+function applySocial(html) {
+  if (!socialLinks.length) return html;
+  html = html.replace(/(<div [^>]*data-social-icons(?:="([^"]*)")?[^>]*>)[\s\S]*?(<\/div>)/g, (m, open, cls, close) => open + SOCIAL.icons(socialLinks, cls || '') + close);
+  html = html.replace(/(<div [^>]*data-social-grid[^>]*>)[\s\S]*?(<\/div>)/g, (m, open, close) => open + SOCIAL.cards(socialLinks) + close);
+  html = html.replace(/(<[a-z0-9]+ [^>]*data-social="([a-z_]+)"[^>]*>)[^<]*(<)/g, (m, open, key, lt) => open + (typeof SOC[key] === 'string' && SOC[key].trim() ? esc(SOC[key]) : m.slice(open.length, -1)) + lt);
+  const same = SOCIAL.sameAs(socialLinks);
+  html = html.replace(/"sameAs":(\s*)\[[^\]]*\]/g, (m, sp) => `"sameAs":${sp}${JSON.stringify(same)}`);
+  return html;
+}
+for (const f of ['index.html', 'work/index.html', 'blog/index.html', 'contact/index.html', 'work/money-tracker/index.html', 'work/mail-tracker/index.html', 'resume/index.html']) {
+  if (fs.existsSync(path.join(ROOT, f))) write(f, applySocial(read(f)));
+}
 
 /* =============================== 1. images on mdlimonali.com =============================== */
 /* SEO names for images uploaded before the admin panel named files itself.

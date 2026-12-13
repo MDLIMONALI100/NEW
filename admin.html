@@ -362,6 +362,7 @@ input[type=file]{padding:10px;background:var(--soft-bg);border-style:dashed}
       <button class="nav" data-view="services"><i class="fas fa-briefcase"></i>Services</button>
       <button class="nav" data-view="skills"><i class="fas fa-screwdriver-wrench"></i>Skills</button>
       <button class="nav" data-view="background"><i class="fas fa-graduation-cap"></i>Background</button>
+      <button class="nav" data-view="social"><i class="fas fa-share-nodes"></i>Social links</button>
       <div class="grp">Branding</div>
       <button class="nav" data-view="photo"><i class="fas fa-camera"></i>Profile photo</button>
       <button class="nav" data-view="fav"><i class="fas fa-star"></i>Site icon</button>
@@ -412,6 +413,7 @@ input[type=file]{padding:10px;background:var(--soft-bg);border-style:dashed}
           <button class="edit-card" data-view="services"><span class="ic"><i class="fas fa-briefcase"></i></span><b>Services</b><span>The heading, intro and service cards.</span><em>Edit →</em></button>
           <button class="edit-card" data-view="skills"><span class="ic"><i class="fas fa-screwdriver-wrench"></i></span><b>Skills</b><span>The skill pills: add, remove or reorder your tools.</span><em>Edit →</em></button>
           <button class="edit-card" data-view="background"><span class="ic"><i class="fas fa-graduation-cap"></i></span><b>Background</b><span>Experience, education, certification and languages.</span><em>Edit →</em></button>
+          <button class="edit-card" data-view="social"><span class="ic"><i class="fas fa-share-nodes"></i></span><b>Social links</b><span>Your social media profiles: side icons, front page icons and the “Find me online” cards.</span><em>Edit →</em></button>
           <button class="edit-card" data-view="photo"><span class="ic"><i class="fas fa-camera"></i></span><b>Profile photo</b><span>The cut-out photo on your front page.</span><em>Change →</em></button>
           <button class="edit-card" data-view="fav"><span class="ic"><i class="fas fa-star"></i></span><b>Site icon</b><span>The small icon in the browser tab.</span><em>Change →</em></button>
         </div>
@@ -491,6 +493,15 @@ input[type=file]{padding:10px;background:var(--soft-bg);border-style:dashed}
       <div class="tip"><b>Style tips:</b> <b>[[text]]</b> = highlighter · <b>**text**</b> = bold · <b>{{text}}</b> = accent colour</div>
       <div id="cpane-background"></div>
       <div class="savebar"><div class="msg" id="cmsg-background"></div><button type="button" class="btn btn-ghost" data-reset="background">Reset to original</button><button type="button" class="btn btn-primary" data-save="background">Save changes</button></div>
+    </section>
+
+    <!-- ===== SOCIAL LINKS ===== -->
+    <section class="view" id="view-social">
+      <div class="page-head"><div><h2>Social links</h2><p>Your social media profiles. They show as the icons on the side of every page, the icons under your name on the front page, and the “Find me online” cards on the front page and Contact page.</p></div>
+        <div class="head-actions"><a class="btn btn-ghost" href="contact/" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square"></i>View on site</a></div></div>
+      <div class="tip"><b>Tip:</b> pick the platform, then paste the full link to your profile (for example <b>https://www.linkedin.com/in/your-name/</b>). An email address works too. Use the arrows to change the order. Changes show on your site as soon as you save; Google sees them within the hour.</div>
+      <div id="cpane-social"></div>
+      <div class="savebar"><div class="msg" id="cmsg-social"></div><button type="button" class="btn btn-ghost" data-reset="social">Reset to original</button><button type="button" class="btn btn-primary" data-save="social">Save changes</button></div>
     </section>
 
     <!-- ===== PROFILE PHOTO ===== -->
@@ -640,6 +651,7 @@ input[type=file]{padding:10px;background:var(--soft-bg);border-style:dashed}
 <div id="toast" role="status"></div>
 
 <script src="assets/js/md.js"></script>
+<script src="assets/js/social.js"></script>
 <script src="assets/js/face-lock.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -685,13 +697,13 @@ $('navLogout').addEventListener('click',doLogout);
 $('mLogout').addEventListener('click',doLogout);
 
 /* ---------- navigation (one page per part of the site) ---------- */
-const VIEWS=['dash','projects','blog','comments','face','front','services','skills','background','photo','fav','library'];
+const VIEWS=['dash','projects','blog','comments','face','front','services','skills','background','social','photo','fav','library'];
 function showView(name,quiet){
   if(!VIEWS.includes(name))name='dash';
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));
   document.querySelectorAll('.nav[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===name));
   if(!quiet)history.replaceState(null,'','#'+name);
-  if(['front','services','skills','background'].includes(name))openContentTab(name);
+  if(['front','services','skills','background','social'].includes(name))openContentTab(name);
   if(name==='blog')loadBlog();
   if(name==='comments')loadComments();
   if(name!=='face'&&window.FaceLock)FaceLock.stop();
@@ -1207,7 +1219,8 @@ const SITE_DEFAULTS={
   bg_col1_items:[{role:'Web Developer',place:'E Code Craft',time:'3 months'},{role:'Bachelor of Arts (B.A.)',place:'Kushtia Government College',time:'2025 – Present · Expected 2029'},{role:'HSC (Science)',place:'Amla Government Degree College',time:'Completed 2025'}],
   bg_col2_title:'Certification & Languages',
   bg_col2_items:[{role:'Web Development Certification',place:'Shopify & WordPress — Venus IT Institute',time:'Completed'},{role:'Self-Taught Front-End Development',place:'Independent study & project work',time:'Jan 2025 – Jul 2026'}],
-  bg_langs:['Bengali — Native','English — Fluent']
+  bg_langs:['Bengali — Native','English — Fluent'],
+  ...JSON.parse(JSON.stringify(SOCIAL.DEFAULTS))
 };
 const F=(k,label,type,extra)=>Object.assign({k,label,type},extra||{});
 const entryCols=[{k:'role',label:'Role / degree'},{k:'place',label:'Place'},{k:'time',label:'Time'}];
@@ -1231,6 +1244,11 @@ const SITE_TABS=[
     F('skills_eyebrow','Small heading above title','text'),F('skills_top','Title — small line','text'),F('skills_big','Title — big line','text'),F('skills_lede','Intro sentence','area')]},
   {title:'Skill list',desc:'Each skill shows as a pill. Add, remove or reorder them.',fields:[
     F('skills_list','Skills','list',{item:'Skill',addLabel:'Add skill',cols:[{k:'icon',label:'Icon',type:'icon'},{k:'name',label:'Skill name',ph:'e.g. Cloudflare Workers'}]})]}]},
+ {id:'social',title:'Social links',groups:[
+  {title:'Section text',desc:'The heading above the “Find me online” cards.',fields:[
+    F('social_eyebrow','Small heading above title','text'),F('social_top','Title — small line','text'),F('social_big','Title — big line','text'),F('social_lede','Intro sentence','area')]},
+  {title:'Profiles',desc:'Add, remove or reorder your social media links. The first ones show first everywhere.',fields:[
+    F('social_links','Links','list',{item:'Link',addLabel:'Add social link',cols:[{k:'icon',label:'Platform',type:'social'},{k:'name',label:'Name shown on the card',ph:'e.g. LinkedIn'},{k:'handle',label:'Username (optional)',ph:'e.g. @mdlimonali100'},{k:'url',label:'Link to your profile',ph:'https://'}]})]}]},
  {id:'background',title:'Background',groups:[
   {title:'Heading',desc:'The text above the two boxes.',fields:[
     F('bg_eyebrow','Small heading above title','text'),F('bg_top','Title — small line','text'),F('bg_big','Title — big line','text'),F('bg_lede','Intro sentence','area')]},
@@ -1244,6 +1262,10 @@ let siteVals=clone(SITE_DEFAULTS);
 function mkInput(f,val,id){
   let n;
   if(f.type==='area'||f.type==='lines'){n=document.createElement('textarea');n.value=val==null?'':val;if(f.type==='lines')n.rows=4;}
+  else if(f.type==='social'){n=document.createElement('select');SOCIAL.PLATFORMS.forEach(([v,l])=>{const o=document.createElement('option');o.value=v;o.textContent=l;n.appendChild(o);});
+    if(val&&!SOCIAL.PLATFORMS.some(i=>i[0]===val)){const o=document.createElement('option');o.value=val;o.textContent=val;n.appendChild(o);}n.value=val||SOCIAL.PLATFORMS[0][0];
+    /* picking a platform fills in the card name when it is empty or still the old platform's name */
+    let prev=n.value;n.addEventListener('change',()=>{const card=n.closest('.litem'),nm=card&&card.querySelector('[data-col="name"]');if(nm&&(!nm.value.trim()||nm.value===SOCIAL.label(prev)))nm.value=SOCIAL.label(n.value);prev=n.value;});}
   else if(f.type==='icon'){n=document.createElement('select');ICONS.forEach(([v,l])=>{const o=document.createElement('option');o.value=v;o.textContent=l;n.appendChild(o);});
     if(val&&!ICONS.some(i=>i[0]===val)){const o=document.createElement('option');o.value=val;o.textContent=val;n.appendChild(o);}n.value=val||ICONS[2][0];}
   else{n=document.createElement('input');n.type=f.type==='num'?'number':'text';if(f.type==='num'){n.min=0;n.max=100;}n.value=val==null?'':val;}
@@ -1293,7 +1315,7 @@ function readTab(tab){
       out[f.k]=[...wrap.querySelectorAll('.litem')].map(card=>{
         const o={};f.cols.forEach(c=>{const v=card.querySelector('[data-col="'+c.k+'"]').value.trim();
           o[c.k]=c.type==='num'?Math.max(0,Math.min(100,parseInt(v)||0)):v;});return o;
-      }).filter(o=>f.cols.some(c=>c.type!=='num'&&c.type!=='icon'&&o[c.k]));
+      }).filter(o=>f.cols.some(c=>c.type!=='num'&&c.type!=='icon'&&c.type!=='social'&&o[c.k]));
     }else{
       const v=$('cf-'+f.k).value;
       out[f.k]=f.type==='lines'?v.split('\n').map(x=>x.trim()).filter(Boolean):v.trim();
@@ -1315,6 +1337,10 @@ async function saveContentTab(id,btn){
   m.className='msg';m.textContent='';btn.disabled=true;const old=btn.textContent;btn.textContent='Saving…';
   try{
     const o=readTab(tab),now=new Date().toISOString();
+    if(o.social_links){
+      o.social_links.forEach((l,i)=>{if(!SOCIAL.cleanUrl(l.url))throw new Error('Link '+(i+1)+(l.name?' ('+l.name+')':'')+': please paste the full address of your profile, starting with https://');});
+      o.social_links=SOCIAL.clean(o.social_links);
+    }
     const rows=Object.keys(o).map(k=>({key:k,value:o[k],updated_at:now}));
     const {error}=await sb.from('site_content').upsert(rows,{onConflict:'key'});
     if(error)throw error;

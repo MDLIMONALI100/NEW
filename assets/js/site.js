@@ -151,6 +151,28 @@ if(form)form.addEventListener('submit',async e=>{
       if(langs)document.getElementById('langRow').innerHTML=langs.map(l=>'<span class="lang-pill">'+esc(l)+'</span>').join('');
     }catch(e){/* keep the static text */}
   })();
+  /* social links (managed from admin.html → Social links): side rail, icons under the name, "Find me online" cards.
+     The hourly build already writes them into the HTML; this only picks up changes made since then. */
+  (function(){
+    if(!window.SOCIAL)return;
+    const icons=document.querySelectorAll('[data-social-icons]'),grids=document.querySelectorAll('[data-social-grid]'),texts=document.querySelectorAll('[data-social]');
+    if(!icons.length&&!grids.length&&!texts.length)return;
+    const CK='socialCache.v1';
+    const apply=function(C){
+      if(Array.isArray(C.social_links)){
+        icons.forEach(function(n){const h=SOCIAL.icons(C.social_links,n.getAttribute('data-social-icons')||'');if(n.innerHTML!==h)n.innerHTML=h;});
+        grids.forEach(function(n){const h=SOCIAL.cards(C.social_links);if(n.innerHTML!==h)n.innerHTML=h;});
+      }
+      texts.forEach(function(n){const v=C[n.getAttribute('data-social')];if(typeof v==='string'&&v.trim()&&n.textContent!==v)n.textContent=v;});
+    };
+    let cached=null;try{cached=localStorage.getItem(CK);if(cached)apply(JSON.parse(cached));}catch(e){cached=null;}
+    sb.from('site_content').select('key,value').like('key','social_%').then(function(r){
+      if(r.error||!r.data||!r.data.length)return;
+      const C={};r.data.forEach(function(x){C[x.key]=x.value;});
+      const fresh=JSON.stringify(C);if(fresh===cached)return;
+      apply(C);try{localStorage.setItem(CK,fresh);}catch(e){}
+    },function(){});
+  })();
   /* active favicon (managed from admin.html); overrides the profile-photo fallback above */
   (async function(){
     try{
