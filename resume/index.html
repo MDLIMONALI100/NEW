@@ -230,7 +230,7 @@ a{color:inherit;text-decoration:none;}img{max-width:100%;display:block;}button{f
 
         <section class="sec" data-reveal aria-labelledby="r-edu"><h2 id="r-edu">Education</h2><div id="rEdu"><div class="entry"><h3>Bachelor of Arts (B.A.)</h3><div class="place">Kushtia Government College</div><div class="e-time">2025 – Present · Expected 2029</div></div><div class="entry"><h3>HSC (Science)</h3><div class="place">Amla Government Degree College</div><div class="e-time">Completed 2025</div></div></div></section>
 
-        <section class="sec" data-reveal aria-labelledby="r-lang"><h2 id="r-lang">Languages</h2><ul class="langs" id="rLangs"><li>Bengali — Native</li><li>English — Fluent</li></ul></section>
+        <section class="sec" data-reveal aria-labelledby="r-lang"><h2 id="r-lang">Languages</h2><ul class="langs" id="rLangs"><li>Bengali — Native</li><li>English — Fluent</li><li>Hindi — Fluent</li></ul></section>
       </aside>
 
       <div class="main-col">
@@ -297,6 +297,8 @@ a{color:inherit;text-decoration:none;}img{max-width:100%;display:block;}button{f
     var c1=list(C,'bg_col1_items'),c2=list(C,'bg_col2_items'),lg=list(C,'bg_langs');
     if(c1){$('rExp').innerHTML=c1.filter(function(i){return !isEdu(i);}).map(entry).join('');$('rEdu').innerHTML=c1.filter(isEdu).map(entry).join('');}
     if(c2)$('rCert').innerHTML=c2.map(certEntry).join('');
+    /* Hindi is on the resume only, not on the home page */
+    if(lg){lg=lg.concat(['Hindi — Fluent'].filter(function(x){return lg.indexOf(x)<0;}));}
     if(lg)$('rLangs').innerHTML=lg.map(function(l){return '<li>'+esc(l)+'</li>';}).join('');
   },function(){});
   /* only published projects, in your admin order; a project added later gets a simple entry */
