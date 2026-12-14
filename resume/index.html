@@ -102,6 +102,7 @@ a{color:inherit;text-decoration:none;}img{max-width:100%;display:block;}button{f
 /* certification: one card each, with a badge */
 .certs{display:grid;gap:10px;}
 @media(min-width:620px){.certs{grid-template-columns:1fr 1fr;}}
+@media(min-width:820px){.cols aside .online .links{grid-template-columns:1fr;}.cols aside .links>div{grid-template-columns:1fr;gap:0;}}
 .cert{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border:1px solid var(--border-strong);border-left:3px solid var(--terracotta);border-radius:10px;background:var(--bg);break-inside:avoid;}
 .cert i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--terracotta);font-size:.95rem;}
 .cert h3{font-family:var(--font-display);font-weight:600;font-size:var(--fs-h3);line-height:1.25;}
@@ -115,7 +116,7 @@ a{color:inherit;text-decoration:none;}img{max-width:100%;display:block;}button{f
 .entry .place{font-size:var(--fs-small);color:var(--ink-soft);}
 .e-time{font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--clay);margin-top:2px;}
 
-.langs{display:flex;flex-wrap:wrap;gap:6px;list-style:none;}
+.langs{display:flex;flex-direction:column;align-items:flex-start;gap:6px;list-style:none;}
 .langs li{font-size:.82rem;border:1px solid var(--border-strong);border-radius:100px;padding:2px 11px;background:var(--bg);color:var(--ink-soft);}
 .links{display:grid;gap:4px;font-size:var(--fs-small);}
 .links>div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;align-items:baseline;}
@@ -133,8 +134,8 @@ a{color:inherit;text-decoration:none;}img{max-width:100%;display:block;}button{f
 .proj h3 a:hover{color:var(--clay);text-decoration:underline;}
 .p-type{font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--clay);margin-top:2px;}
 .p-url{font-size:.76rem;color:var(--ink-faint);margin-top:1px;overflow-wrap:anywhere;}
-.p-more{font-size:var(--fs-small);color:var(--ink-soft);margin:-2px 0 8px;}
-.p-more a{color:var(--clay);text-decoration:underline;text-underline-offset:3px;}
+.h2-note{font-size:var(--fs-small);font-weight:500;letter-spacing:0;text-transform:none;color:var(--ink-soft);}
+.h2-note a{color:var(--clay);text-decoration:underline;text-underline-offset:3px;}
 
 .note{text-align:center;color:var(--ink-soft);font-size:var(--fs-small);margin-bottom:44px;}
 .note a{color:var(--clay);text-decoration:underline;}
@@ -154,7 +155,7 @@ a{color:inherit;text-decoration:none;}img{max-width:100%;display:block;}button{f
   .sheet{border:0;box-shadow:none;padding:0;margin:0;border-radius:0;background:#fff;}
   .s-top{flex-wrap:nowrap;padding-bottom:10pt;border-bottom-width:1.6pt;gap:18pt;}
   .s-id{gap:14pt;flex:1 1 auto;min-width:0;}
-  .s-portrait{width:68pt;border-radius:6pt;}
+  .s-portrait{width:56pt;border-radius:6pt;}
   .s-top h1{font-size:27pt;}
   .s-top .role{font-size:7.8pt;margin-top:6pt;}
   .contact{font-size:8.6pt;gap:3.5pt;grid-template-columns:1fr;}
@@ -162,28 +163,28 @@ a{color:inherit;text-decoration:none;}img{max-width:100%;display:block;}button{f
   .summary{font-size:9.3pt;margin-top:10pt;line-height:1.5;}
   .cols{grid-template-columns:30% 1fr;gap:0 20pt;margin-top:2pt;}
   .cols>aside{border-right:.6pt solid var(--border);padding-right:16pt;}
-  .sec{margin-top:13pt;}
+  .sec{margin-top:10pt;}
   .sec h2{font-size:7.8pt;margin-bottom:7pt;break-after:avoid;}
   .sec h2::before{height:10pt;width:2.8pt;}
-  .sk-row{grid-template-columns:104pt 1fr;gap:4pt 10pt;padding:5.5pt 0;}
+  .sk-row{grid-template-columns:78pt 1fr;gap:4pt 8pt;padding:4pt 0;}
   .sk-label{font-size:7pt;gap:5pt;}.sk-label::before{width:4.5pt;height:4.5pt;}
-  .pills{gap:3pt 3.5pt;}.pills li{font-size:8.3pt;padding:1.4pt 8pt;}
+  .pills{gap:3pt 3.5pt;}.pills li{font-size:7.9pt;padding:1pt 6.5pt;}
   .certs{grid-template-columns:1fr 1fr;gap:8pt;}
-  .cert{grid-template-columns:22pt 1fr;gap:8pt;padding:8pt 9pt;border-radius:6pt;border-left-width:2.4pt;background:#fff;}
-  .cert i{width:22pt;height:22pt;font-size:9pt;}
-  .cert h3{font-size:10pt;}.cert .place{font-size:8.4pt;}.badge{font-size:6.4pt;margin-top:4pt;padding:.5pt 6pt;}
+  .cert{grid-template-columns:1fr;gap:0;padding:5pt 8pt;border-radius:6pt;border-left-width:2.4pt;background:#fff;}
+  .cert i{display:none;}
+  .cert h3{font-size:10pt;}.cert .place{font-size:8.4pt;}.badge{font-size:6.4pt;margin-top:3pt;padding:.5pt 6pt;white-space:nowrap;}
   .entry{padding:5pt 0;}
   .entry h3{font-size:10pt;}.entry .place{font-size:8.5pt;}.e-time{font-size:6.8pt;}
   .langs{gap:3pt;}.langs li{font-size:8.2pt;padding:1pt 8pt;background:#fff;}
-  .online{margin-top:12pt;}.online .links{grid-template-columns:repeat(2,1fr);gap:3pt 18pt;font-size:8.2pt;}
-  .links>div{grid-template-columns:46pt 1fr;gap:5pt;}.links dt{font-size:6.6pt;}
-  .projects{grid-template-columns:repeat(3,1fr);gap:0 14pt;}
+  .online .links{grid-template-columns:1fr;gap:3pt;font-size:7.8pt;}
+  .links>div{grid-template-columns:1fr;gap:0;}.links dt{font-size:6.6pt;}
+  .projects{grid-template-columns:repeat(4,1fr);gap:0 12pt;}
   .proj{padding:4.5pt 0;}
-  .proj h3{font-size:9.6pt;}.p-type{font-size:6.5pt;margin-top:1pt;}.p-url{font-size:7.5pt;}
-  .p-more{font-size:8.3pt;margin:-2pt 0 5pt;}
+  .proj h3{font-size:9.6pt;}.p-type{font-size:6.5pt;margin-top:1pt;}.p-url{font-size:6.8pt;}
+  .h2-note{font-size:8pt;}
   .js [data-reveal]{opacity:1!important;transform:none!important;}.js:not(.synced) .live-list{visibility:visible;}
   a{color:inherit;}
-  @page{size:A4;margin:11mm 12mm;}
+  @page{size:A4;margin:9mm 12mm;}
 }
 </style>
 </head>
@@ -231,21 +232,20 @@ a{color:inherit;text-decoration:none;}img{max-width:100%;display:block;}button{f
         <section class="sec" data-reveal aria-labelledby="r-edu"><h2 id="r-edu">Education</h2><div id="rEdu"><div class="entry"><h3>Bachelor of Arts (B.A.)</h3><div class="place">Kushtia Government College</div><div class="e-time">2025 – Present · Expected 2029</div></div><div class="entry"><h3>HSC (Science)</h3><div class="place">Amla Government Degree College</div><div class="e-time">Completed 2025</div></div></div></section>
 
         <section class="sec" data-reveal aria-labelledby="r-lang"><h2 id="r-lang">Languages</h2><ul class="langs" id="rLangs"><li>Bengali — Native</li><li>English — Fluent</li><li>Hindi — Fluent</li></ul></section>
+
+        <section class="sec online" data-reveal aria-labelledby="r-links"><h2 id="r-links">Online</h2><dl class="links"><div><dt>GitHub</dt><dd><a href="https://github.com/MDLIMONALI100/LIMON" target="_blank" rel="noopener me">github.com/MDLIMONALI100</a></dd></div><div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/md-limon-ali-bd/" target="_blank" rel="noopener me">linkedin.com/in/md-limon-ali-bd</a></dd></div><div><dt>Upwork</dt><dd><a href="https://www.upwork.com/freelancers/~01fad5e7c367f29102" target="_blank" rel="noopener me">upwork.com/freelancers/~01fad5e7c367f29102</a></dd></div><div><dt>Facebook</dt><dd><a href="https://www.facebook.com/mdlimonalibd" target="_blank" rel="noopener me">facebook.com/mdlimonalibd</a></dd></div></dl></section>
       </aside>
 
       <div class="main-col">
         <section class="sec" data-reveal aria-labelledby="r-skills"><h2 id="r-skills">Skills</h2>
-          <div id="rSkills"><div class="sk-row"><div class="sk-label">Frontend</div><ul class="pills"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Tailwind CSS</li><li>React</li><li>Responsive Design</li></ul></div><div class="sk-row"><div class="sk-label">CMS &amp; E-commerce</div><ul class="pills"><li>Shopify</li><li>WordPress</li><li>WooCommerce</li><li>Elementor</li></ul></div><div class="sk-row"><div class="sk-label">Back-end &amp; Cloud</div><ul class="pills"><li>Node.js</li><li>Cloudflare Workers</li><li>Cloudflare D1 (SQL)</li><li>MongoDB Atlas</li><li>Supabase</li><li>REST APIs</li><li>API Integration</li></ul></div><div class="sk-row"><div class="sk-label">Tools &amp; Workflow</div><ul class="pills"><li>GitHub</li><li>Git Version Control</li><li>Claude Code</li></ul></div></div></section>
+          <div id="rSkills"><div class="sk-row"><div class="sk-label">Frontend</div><ul class="pills"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Tailwind CSS</li><li>React</li><li>Responsive Design</li><li>TypeScript</li><li>Next.js</li><li>JavaScript (ES6+)</li><li>Three.js</li><li>Technical SEO &amp; Core Web Vitals</li><li>Schema.org Structured Data</li></ul></div><div class="sk-row"><div class="sk-label">CMS &amp; E-commerce</div><ul class="pills"><li>Shopify</li><li>WordPress</li><li>WooCommerce</li><li>Elementor</li><li>Shopify Liquid</li><li>Custom Theme &amp; Plugin Development</li><li>Payment Gateway Integration (Stripe, SSLCommerz)</li><li>Conversion Rate Optimization (CRO)</li></ul></div><div class="sk-row"><div class="sk-label">Back-end &amp; Cloud</div><ul class="pills"><li>Node.js</li><li>Cloudflare Workers</li><li>Cloudflare D1 (SQL)</li><li>MongoDB Atlas</li><li>Supabase</li><li>REST APIs</li><li>API Integration</li><li>Express.js</li><li>PostgreSQL</li><li>Webhooks</li><li>Cloudflare Pages</li><li>Cloudflare KV / Durable Objects</li><li>Authentication (JWT, OAuth)</li></ul></div><div class="sk-row"><div class="sk-label">Tools &amp; Workflow</div><ul class="pills"><li>GitHub</li><li>Git Version Control</li><li>Claude Code</li><li>GitHub Actions (CI/CD)</li><li>Linux CLI / Bash</li><li>Postman</li><li>AI-Assisted Development &amp; Prompt Engineering</li><li>LLM API Integration (Anthropic / OpenAI)</li></ul></div></div></section>
 
         <section class="sec" data-reveal aria-labelledby="r-cert"><h2 id="r-cert">Certification &amp; training</h2><div id="rCert" class="certs"><div class="cert"><i class="fas fa-award" aria-hidden="true"></i><div><h3>Web Development Certification</h3><div class="place">Shopify &amp; WordPress — Venus IT Institute</div><span class="badge">Completed</span></div></div><div class="cert"><i class="fas fa-code" aria-hidden="true"></i><div><h3>Self-Taught Front-End Development</h3><div class="place">Independent study &amp; project work</div><span class="badge">Jan 2025 – Jul 2026</span></div></div></div></section>
       </div>
     </div>
 
-    <section class="sec" data-reveal aria-labelledby="r-proj"><h2 id="r-proj">Live projects</h2>
-      <p class="p-more">Screenshots, details and case studies for each project: <a href="https://mdlimonali.com/work/">mdlimonali.com/work</a></p>
+    <section class="sec" data-reveal aria-labelledby="r-proj"><h2 id="r-proj">Live projects <span class="h2-note">Details and case studies: <a href="https://mdlimonali.com/work/">mdlimonali.com/work</a></span></h2>
       <div id="rProjects" class="projects live-list"><article class="proj" data-id="18"><h3><a href="https://cartpulse-api.isportsrep.workers.dev/" target="_blank" rel="noopener">CartPulse</a></h3><div class="p-type">Cart tracking dashboard</div><div class="p-url">cartpulse-api.isportsrep.workers.dev</div></article><article class="proj" data-id="3"><h3><a href="https://parfumerep.com" target="_blank" rel="noopener">Parfume Store</a></h3><div class="p-type">WooCommerce store</div><div class="p-url">parfumerep.com</div></article><article class="proj" data-id="7"><h3><a href="https://footseason.com" target="_blank" rel="noopener">FootSeason</a></h3><div class="p-type">WooCommerce store</div><div class="p-url">footseason.com</div></article><article class="proj" data-id="13"><h3><a href="https://isportsrep.com" target="_blank" rel="noopener">ISPORTSREP</a></h3><div class="p-type">Shopify store</div><div class="p-url">isportsrep.com</div></article><article class="proj" data-id="9"><h3><a href="https://my-store.mdlimonali.workers.dev" target="_blank" rel="noopener">Streetwear</a></h3><div class="p-type">Full-stack e-commerce</div><div class="p-url">my-store.mdlimonali.workers.dev</div></article><article class="proj" data-id="11"><h3><a href="https://mdlimonali.com/work/money-tracker/" target="_blank" rel="noopener">Money Tracker</a></h3><div class="p-type">Android app</div><div class="p-url">mdlimonali.com/work/money-tracker</div></article><article class="proj" data-id="17"><h3><a href="https://saqclothes.com/" target="_blank" rel="noopener">SAQ Clothes</a></h3><div class="p-type">Clothing brand store</div><div class="p-url">saqclothes.com</div></article><article class="proj" data-id="14"><h3><a href="https://mdlimonali.com/work/mail-tracker/" target="_blank" rel="noopener">Mail Merge &amp; Tracker</a></h3><div class="p-type">Email tool · Windows &amp; Mac</div><div class="p-url">mdlimonali.com/work/mail-tracker</div></article><article class="proj" data-id="16"><h3><a href="https://school-management.mdlimonali.workers.dev" target="_blank" rel="noopener">School Management</a></h3><div class="p-type">Web app</div><div class="p-url">school-management.mdlimonali.workers.dev</div></article><article class="proj" data-id="12"><h3><a href="https://extraction-game.mdlimonali.workers.dev" target="_blank" rel="noopener">Extraction</a></h3><div class="p-type">Browser &amp; Android game</div><div class="p-url">extraction-game.mdlimonali.workers.dev</div></article><article class="proj" data-id="15"><h3><a href="https://arventa-strike.mdlimonali.workers.dev" target="_blank" rel="noopener">Arventa Strike 3D</a></h3><div class="p-type">3D browser game</div><div class="p-url">arventa-strike.mdlimonali.workers.dev</div></article></div></section>
-
-    <section class="sec online" data-reveal aria-labelledby="r-links"><h2 id="r-links">Online</h2><dl class="links"><div><dt>GitHub</dt><dd><a href="https://github.com/MDLIMONALI100/LIMON" target="_blank" rel="noopener me">github.com/MDLIMONALI100</a></dd></div><div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/md-limon-ali-bd/" target="_blank" rel="noopener me">linkedin.com/in/md-limon-ali-bd</a></dd></div><div><dt>Upwork</dt><dd><a href="https://www.upwork.com/freelancers/~01fad5e7c367f29102" target="_blank" rel="noopener me">upwork.com/freelancers/~01fad5e7c367f29102</a></dd></div><div><dt>Facebook</dt><dd><a href="https://www.facebook.com/mdlimonalibd" target="_blank" rel="noopener me">facebook.com/mdlimonalibd</a></dd></div></dl></section>
   </article>
 
   <p class="note">Prefer a file? <a href="/Md-Limon-Ali-Resume.pdf" download>Download the PDF resume</a> · <a href="/">Back to the portfolio</a></p>
@@ -278,9 +278,12 @@ a{color:inherit;text-decoration:none;}img{max-width:100%;display:block;}button{f
               ['CMS & E-commerce',['shopify','shopify liquid','wordpress','woocommerce','elementor']],
               ['Back-end & Cloud',['node.js','rest apis','api integration','cloudflare workers','cloudflare d1 (sql)','mongodb atlas','supabase']],
               ['Tools & Workflow',['git version control','github','claude code']]];
+  /* resume-only skills, added after your admin skills in each group (the home page does not show them) */
+  var EXTRA={"Frontend":["TypeScript","Next.js","JavaScript (ES6+)","Three.js","Technical SEO & Core Web Vitals","Schema.org Structured Data"],"CMS & E-commerce":["Shopify Liquid","Custom Theme & Plugin Development","Payment Gateway Integration (Stripe, SSLCommerz)","Conversion Rate Optimization (CRO)"],"Back-end & Cloud":["Express.js","PostgreSQL","Webhooks","Cloudflare Pages","Cloudflare KV / Durable Objects","Authentication (JWT, OAuth)"],"Tools & Workflow":["GitHub Actions (CI/CD)","Linux CLI / Bash","Postman","AI-Assisted Development & Prompt Engineering","LLM API Integration (Anthropic / OpenAI)"]};
   function skillsHtml(names){
     var used={},out='';
     GROUPS.forEach(function(g){var items=names.filter(function(n){return g[1].indexOf(n.toLowerCase())>-1;});items.forEach(function(n){used[n]=1;});
+      var low=items.map(function(n){return n.toLowerCase();});(EXTRA[g[0]]||[]).forEach(function(x){if(low.indexOf(x.toLowerCase())<0)items.push(x);});
       if(items.length)out+='<div class="sk-row"><div class="sk-label">'+esc(g[0])+'</div><ul class="pills">'+items.map(function(i){return '<li>'+esc(i)+'</li>';}).join('')+'</ul></div>';});
     var rest=names.filter(function(n){return !used[n];});
     if(rest.length)out+='<div class="sk-row"><div class="sk-label">More</div><ul class="pills">'+rest.map(function(i){return '<li>'+esc(i)+'</li>';}).join('')+'</ul></div>';
