@@ -90,42 +90,51 @@ a{color:inherit;text-decoration:none;}img{max-width:100%;display:block;}button{f
 .sec h2::before{content:'';width:4px;height:14px;border-radius:2px;background:var(--terracotta);flex-shrink:0;}
 .sec h2::after{content:'';flex:1;height:1px;background:var(--border-strong);}
 
-/* sidebar: skills */
-.sk-row{padding:7px 0;border-top:1px solid var(--border);}
-.sk-row:first-child{border-top:0;padding-top:0;}
-.sk-label{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin-bottom:5px;}
-.pills{display:flex;flex-wrap:wrap;gap:5px;list-style:none;}
-.pills li{font-size:.78rem;border:1px solid var(--border-strong);border-radius:100px;padding:2px 10px;background:var(--bg);color:var(--ink-soft);}
+/* skills: a label column and neat pills, in the wide column */
+.sk-row{display:grid;grid-template-columns:170px minmax(0,1fr);gap:6px 16px;align-items:center;padding:8px 0;border-top:1px solid var(--border);}
+.sk-row:first-child{border-top:0;padding-top:2px;}
+.sk-label{display:flex;align-items:center;gap:8px;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);}
+.sk-label::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--terracotta);flex-shrink:0;}
+.pills{display:flex;flex-wrap:wrap;gap:6px;list-style:none;}
+.pills li{font-size:.82rem;font-weight:500;border:1px solid rgba(194,107,56,.35);border-radius:100px;padding:3px 12px;background:var(--tint);color:var(--ink);}
+@media(max-width:560px){.sk-row{grid-template-columns:1fr;}}
 
-/* sidebar + main: entries (title, place, time) */
-.entry{padding:7px 0;border-top:1px solid var(--border);break-inside:avoid;}
+/* certification: one card each, with a badge */
+.certs{display:grid;gap:10px;}
+@media(min-width:620px){.certs{grid-template-columns:1fr 1fr;}}
+.cert{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border:1px solid var(--border-strong);border-left:3px solid var(--terracotta);border-radius:10px;background:var(--bg);break-inside:avoid;}
+.cert i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--terracotta);font-size:.95rem;}
+.cert h3{font-family:var(--font-display);font-weight:600;font-size:var(--fs-h3);line-height:1.25;}
+.cert .place{font-size:var(--fs-small);color:var(--ink-soft);margin-top:2px;}
+.badge{display:inline-block;margin-top:6px;font-size:.64rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--clay);border:1px solid rgba(194,107,56,.45);border-radius:100px;padding:1px 9px;}
+
+/* experience / education entries in the side column */
+.entry{padding:8px 0;border-top:1px solid var(--border);break-inside:avoid;}
 .entry:first-child{border-top:0;padding-top:0;}
 .entry h3{font-family:var(--font-display);font-weight:600;font-size:var(--fs-h3);line-height:1.3;}
 .entry .place{font-size:var(--fs-small);color:var(--ink-soft);}
 .e-time{font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--clay);margin-top:2px;}
-.entry.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:baseline;}
-.entry.row .e-time{margin-top:0;text-align:right;}
 
 .langs{display:flex;flex-wrap:wrap;gap:6px;list-style:none;}
-.langs li{font-size:.8rem;border:1px solid var(--border-strong);border-radius:100px;padding:2px 11px;background:var(--bg);color:var(--ink-soft);}
+.langs li{font-size:.82rem;border:1px solid var(--border-strong);border-radius:100px;padding:2px 11px;background:var(--bg);color:var(--ink-soft);}
 .links{display:grid;gap:4px;font-size:var(--fs-small);}
 .links>div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;align-items:baseline;}
 .links dt{font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);}
 .links a{color:var(--clay);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;}
-
 .online .links{grid-template-columns:1fr;}
 @media(min-width:620px){.online .links{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 26px;}}
 
-/* main: projects, two to a row on wide screens */
-.projects{display:grid;gap:0 26px;}
-@media(min-width:620px){.projects{grid-template-columns:1fr 1fr;}}
-.proj{padding:9px 0;border-top:1px solid var(--border);break-inside:avoid;}
+/* live projects: name, type and link only; the details are on the portfolio */
+.projects{display:grid;gap:0 24px;}
+@media(min-width:620px){.projects{grid-template-columns:repeat(2,1fr);}}
+@media(min-width:900px){.projects{grid-template-columns:repeat(3,1fr);}}
+.proj{padding:7px 0;border-top:1px solid var(--border);break-inside:avoid;}
 .proj h3{font-family:var(--font-display);font-weight:600;font-size:var(--fs-h3);line-height:1.25;}
 .proj h3 a:hover{color:var(--clay);text-decoration:underline;}
-.p-type{font-size:.66rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--clay);margin-top:2px;}
-.proj p{font-size:.84rem;line-height:1.5;color:var(--ink-soft);margin-top:4px;}
-.p-meta{font-size:.74rem;color:var(--ink-faint);margin-top:4px;overflow-wrap:anywhere;}
-.p-meta b{font-weight:600;color:var(--ink-soft);}
+.p-type{font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--clay);margin-top:2px;}
+.p-url{font-size:.76rem;color:var(--ink-faint);margin-top:1px;overflow-wrap:anywhere;}
+.p-more{font-size:var(--fs-small);color:var(--ink-soft);margin:-2px 0 8px;}
+.p-more a{color:var(--clay);text-decoration:underline;text-underline-offset:3px;}
 
 .note{text-align:center;color:var(--ink-soft);font-size:var(--fs-small);margin-bottom:44px;}
 .note a{color:var(--clay);text-decoration:underline;}
@@ -137,41 +146,44 @@ a{color:inherit;text-decoration:none;}img{max-width:100%;display:block;}button{f
 /* PDF / print: exactly one A4 page */
 @media print{
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
-  :root{--bg:#fff;--panel:#fff;--ink:#1d1a14;--ink-soft:#36322b;--ink-faint:#5d5748;--terracotta:#b4551d;--clay:#7a3a12;--border:#e2dccd;--border-strong:#b3ab96;--tint:#f3eadc;}
+  :root{--bg:#fff;--panel:#fff;--ink:#1d1a14;--ink-soft:#36322b;--ink-faint:#5d5748;--terracotta:#b4551d;--clay:#7a3a12;--border:#e2dccd;--border-strong:#c9c1ad;--tint:#f6ede0;}
   html,body{background:#fff;}
-  body{font-size:9pt;line-height:1.38;}
+  body{font-size:9.4pt;line-height:1.4;}
   .bar,.top,.note{display:none!important;}
   .wrap{max-width:none;padding:0;}
   .sheet{border:0;box-shadow:none;padding:0;margin:0;border-radius:0;background:#fff;}
-  .s-top{flex-wrap:nowrap;padding-bottom:9pt;border-bottom-width:1.6pt;gap:18pt;}
-  .s-id{gap:13pt;}
-  .s-portrait{width:62pt;border-radius:6pt;}
-  .s-top h1{font-size:25pt;}
-  .s-top .role{font-size:7.4pt;margin-top:5pt;}
-  .contact{font-size:8.2pt;gap:3pt;grid-template-columns:1fr;}
-  .s-id{flex:1 1 auto;min-width:0;}
-  .contact i{width:13pt;}
-  .summary{font-size:8.9pt;margin-top:8pt;line-height:1.45;}
-  .cols{grid-template-columns:31% 1fr;gap:0 18pt;margin-top:0;}
-  .cols>aside{border-right:.6pt solid var(--border);padding-right:14pt;}
-  .sec{margin-top:10pt;}
-  .sec h2{font-size:7.4pt;margin-bottom:5pt;break-after:avoid;}
-  .sec h2::before{height:9pt;width:2.6pt;}
-  .sk-row{padding:4pt 0;}
-  .sk-label{font-size:6.6pt;margin-bottom:3pt;}
-  .pills{gap:2.5pt 3pt;}.pills li{font-size:7.6pt;padding:.8pt 6.5pt;background:#fff;}
-  .entry{padding:4pt 0;}
-  .entry h3{font-size:9.6pt;}.entry .place{font-size:8.2pt;}.e-time{font-size:6.6pt;}
-  .langs{gap:3pt;}.langs li{font-size:7.8pt;padding:.8pt 7pt;background:#fff;}
-  .online{margin-top:8pt;}.online .links{grid-template-columns:repeat(2,1fr);gap:2.5pt 18pt;font-size:7.9pt;}.links>div{grid-template-columns:44pt 1fr;gap:5pt;}.links dt{font-size:6.4pt;}
-  .projects{grid-template-columns:1fr 1fr;gap:0 14pt;}
-  .proj{padding:5pt 0;}
-  .proj h3{font-size:9.5pt;}.p-type{font-size:6.4pt;margin-top:1pt;}
-  .proj p{font-size:7.9pt;line-height:1.36;margin-top:2pt;}
-  .p-meta{font-size:7pt;margin-top:2pt;}
+  .s-top{flex-wrap:nowrap;padding-bottom:10pt;border-bottom-width:1.6pt;gap:18pt;}
+  .s-id{gap:14pt;flex:1 1 auto;min-width:0;}
+  .s-portrait{width:68pt;border-radius:6pt;}
+  .s-top h1{font-size:27pt;}
+  .s-top .role{font-size:7.8pt;margin-top:6pt;}
+  .contact{font-size:8.6pt;gap:3.5pt;grid-template-columns:1fr;}
+  .contact i{width:14pt;}
+  .summary{font-size:9.3pt;margin-top:10pt;line-height:1.5;}
+  .cols{grid-template-columns:30% 1fr;gap:0 20pt;margin-top:2pt;}
+  .cols>aside{border-right:.6pt solid var(--border);padding-right:16pt;}
+  .sec{margin-top:13pt;}
+  .sec h2{font-size:7.8pt;margin-bottom:7pt;break-after:avoid;}
+  .sec h2::before{height:10pt;width:2.8pt;}
+  .sk-row{grid-template-columns:104pt 1fr;gap:4pt 10pt;padding:5.5pt 0;}
+  .sk-label{font-size:7pt;gap:5pt;}.sk-label::before{width:4.5pt;height:4.5pt;}
+  .pills{gap:3pt 3.5pt;}.pills li{font-size:8.3pt;padding:1.4pt 8pt;}
+  .certs{grid-template-columns:1fr 1fr;gap:8pt;}
+  .cert{grid-template-columns:22pt 1fr;gap:8pt;padding:8pt 9pt;border-radius:6pt;border-left-width:2.4pt;background:#fff;}
+  .cert i{width:22pt;height:22pt;font-size:9pt;}
+  .cert h3{font-size:10pt;}.cert .place{font-size:8.4pt;}.badge{font-size:6.4pt;margin-top:4pt;padding:.5pt 6pt;}
+  .entry{padding:5pt 0;}
+  .entry h3{font-size:10pt;}.entry .place{font-size:8.5pt;}.e-time{font-size:6.8pt;}
+  .langs{gap:3pt;}.langs li{font-size:8.2pt;padding:1pt 8pt;background:#fff;}
+  .online{margin-top:12pt;}.online .links{grid-template-columns:repeat(2,1fr);gap:3pt 18pt;font-size:8.2pt;}
+  .links>div{grid-template-columns:46pt 1fr;gap:5pt;}.links dt{font-size:6.6pt;}
+  .projects{grid-template-columns:repeat(3,1fr);gap:0 14pt;}
+  .proj{padding:4.5pt 0;}
+  .proj h3{font-size:9.6pt;}.p-type{font-size:6.5pt;margin-top:1pt;}.p-url{font-size:7.5pt;}
+  .p-more{font-size:8.3pt;margin:-2pt 0 5pt;}
   .js [data-reveal]{opacity:1!important;transform:none!important;}.js:not(.synced) .live-list{visibility:visible;}
   a{color:inherit;}
-  @page{size:A4;margin:10mm 11mm;}
+  @page{size:A4;margin:11mm 12mm;}
 }
 </style>
 </head>
@@ -214,24 +226,25 @@ a{color:inherit;text-decoration:none;}img{max-width:100%;display:block;}button{f
 
     <div class="cols">
       <aside>
-        <section class="sec" data-reveal aria-labelledby="r-skills"><h2 id="r-skills">Skills</h2>
-          <div id="rSkills"><div class="sk-row"><div class="sk-label">Frontend</div><ul class="pills"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Tailwind CSS</li><li>React</li><li>Responsive Design</li></ul></div><div class="sk-row"><div class="sk-label">CMS &amp; E-commerce</div><ul class="pills"><li>Shopify</li><li>WordPress</li><li>WooCommerce</li><li>Elementor</li></ul></div><div class="sk-row"><div class="sk-label">Back-end &amp; Cloud</div><ul class="pills"><li>Node.js</li><li>Cloudflare Workers</li><li>Cloudflare D1 (SQL)</li><li>MongoDB Atlas</li><li>Supabase</li><li>REST APIs</li><li>API Integration</li></ul></div><div class="sk-row"><div class="sk-label">Tools &amp; Workflow</div><ul class="pills"><li>GitHub</li><li>Git Version Control</li><li>Claude Code</li></ul></div></div></section>
+        <section class="sec" data-reveal aria-labelledby="r-exp"><h2 id="r-exp">Experience</h2><div id="rExp"><div class="entry"><h3>Web Developer</h3><div class="place">E Code Craft</div><div class="e-time">6 months</div></div></div></section>
 
         <section class="sec" data-reveal aria-labelledby="r-edu"><h2 id="r-edu">Education</h2><div id="rEdu"><div class="entry"><h3>Bachelor of Arts (B.A.)</h3><div class="place">Kushtia Government College</div><div class="e-time">2025 – Present · Expected 2029</div></div><div class="entry"><h3>HSC (Science)</h3><div class="place">Amla Government Degree College</div><div class="e-time">Completed 2025</div></div></div></section>
 
-        <section class="sec" data-reveal aria-labelledby="r-cert"><h2 id="r-cert">Certification &amp; training</h2><div id="rCert"><div class="entry"><h3>Web Development Certification</h3><div class="place">Shopify &amp; WordPress — Venus IT Institute</div><div class="e-time">Completed</div></div><div class="entry"><h3>Self-Taught Front-End Development</h3><div class="place">Independent study &amp; project work</div><div class="e-time">Jan 2025 – Jul 2026</div></div></div></section>
-
         <section class="sec" data-reveal aria-labelledby="r-lang"><h2 id="r-lang">Languages</h2><ul class="langs" id="rLangs"><li>Bengali — Native</li><li>English — Fluent</li></ul></section>
-
       </aside>
 
       <div class="main-col">
-        <section class="sec" data-reveal aria-labelledby="r-exp"><h2 id="r-exp">Experience</h2><div id="rExp"><div class="entry row"><div><h3>Web Developer</h3><div class="place">E Code Craft</div></div><div class="e-time">3 months</div></div></div></section>
+        <section class="sec" data-reveal aria-labelledby="r-skills"><h2 id="r-skills">Skills</h2>
+          <div id="rSkills"><div class="sk-row"><div class="sk-label">Frontend</div><ul class="pills"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Tailwind CSS</li><li>React</li><li>Responsive Design</li></ul></div><div class="sk-row"><div class="sk-label">CMS &amp; E-commerce</div><ul class="pills"><li>Shopify</li><li>WordPress</li><li>WooCommerce</li><li>Elementor</li></ul></div><div class="sk-row"><div class="sk-label">Back-end &amp; Cloud</div><ul class="pills"><li>Node.js</li><li>Cloudflare Workers</li><li>Cloudflare D1 (SQL)</li><li>MongoDB Atlas</li><li>Supabase</li><li>REST APIs</li><li>API Integration</li></ul></div><div class="sk-row"><div class="sk-label">Tools &amp; Workflow</div><ul class="pills"><li>GitHub</li><li>Git Version Control</li><li>Claude Code</li></ul></div></div></section>
 
-        <section class="sec" data-reveal aria-labelledby="r-proj"><h2 id="r-proj">Live projects</h2>
-          <div id="rProjects" class="projects live-list"><article class="proj" data-id="18"><h3><a href="https://cartpulse-api.isportsrep.workers.dev/" target="_blank" rel="noopener">CartPulse</a></h3><div class="p-type">Cart tracking · Shopify &amp; WooCommerce</div><p>Shows store owners live visitors, what is in each cart and where carts are abandoned, and captures emails and phone numbers through a smart add-to-cart popup and webhooks.</p><div class="p-meta"><b>Cloudflare Workers · Shopify · WooCommerce</b></div></article><article class="proj" data-id="3"><h3><a href="https://parfumerep.com" target="_blank" rel="noopener">Parfume Store</a></h3><div class="p-type">WooCommerce online store</div><p>A fragrance e-commerce store with a custom layout and a slide-out cart drawer.</p><div class="p-meta"><b>WordPress · WooCommerce · Elementor</b> · parfumerep.com</div></article><article class="proj" data-id="7"><h3><a href="https://footseason.com" target="_blank" rel="noopener">FootSeason</a></h3><div class="p-type">WooCommerce online store</div><p>A football jersey store with organized team collections and a smooth path to checkout.</p><div class="p-meta"><b>WordPress · WooCommerce · Elementor</b> · footseason.com</div></article><article class="proj" data-id="13"><h3><a href="https://isportsrep.com" target="_blank" rel="noopener">ISPORTSREP</a></h3><div class="p-type">Shopify online store</div><p>A football kit store with 2026/27 club kits, World Cup 2026 national teams and retro classics.</p><div class="p-meta"><b>Shopify</b> · isportsrep.com</div></article><article class="proj" data-id="9"><h3><a href="https://my-store.mdlimonali.workers.dev" target="_blank" rel="noopener">Streetwear</a></h3><div class="p-type">Full-stack e-commerce</div><p>A leather, denim and boots store with a no-code admin and a 360° 3D outfit viewer.</p><div class="p-meta"><b>Next.js · Express · Cloudflare Workers · D1 · MongoDB · Three.js</b></div></article><article class="proj" data-id="11"><h3><a href="https://mdlimonali.com/work/money-tracker/" target="_blank" rel="noopener">Money Tracker</a></h3><div class="p-type">Android app</div><p>A student budgeting app with a weekly budget, monthly charts, savings goals and shareable summaries.</p><div class="p-meta"><b>React Native · Expo · Cloudflare</b></div></article><article class="proj" data-id="17"><h3><a href="https://saqclothes.com/" target="_blank" rel="noopener">SAQ Clothes</a></h3><div class="p-type">Clothing brand store</div><p>An online store for a vintage clothing brand, with everyday and occasion wear in many styles and sizes.</p><div class="p-meta"><b>WordPress</b> · saqclothes.com</div></article><article class="proj" data-id="14"><h3><a href="https://mdlimonali.com/work/mail-tracker/" target="_blank" rel="noopener">Mail Merge &amp; Tracker</a></h3><div class="p-type">Email tool · Windows &amp; Mac</div><p>Sends one personal email per customer from a CSV list, with privacy-first open and click tracking.</p><div class="p-meta"><b>Node.js · Nodemailer · Cloudflare Workers</b></div></article><article class="proj" data-id="16"><h3><a href="https://school-management.mdlimonali.workers.dev" target="_blank" rel="noopener">School Management</a></h3><div class="p-type">Web app</div><p>Role-based portals: admins handle admissions and fees, teachers track attendance and grades, students and parents see schedules and results.</p><div class="p-meta"><b>Cloudflare Workers</b></div></article><article class="proj" data-id="12"><h3><a href="https://extraction-game.mdlimonali.workers.dev" target="_blank" rel="noopener">Extraction</a></h3><div class="p-type">Browser and Android game</div><p>A top-down extraction shooter: loot crates, fight enemies and reach the green zone to escape with your gear.</p><div class="p-meta"><b>TypeScript · Phaser 3 · Cloudflare · Capacitor</b></div></article><article class="proj" data-id="15"><h3><a href="https://arventa-strike.mdlimonali.workers.dev" target="_blank" rel="noopener">Arventa Strike 3D</a></h3><div class="p-type">3D browser game</div><p>A first-person battle royale: drop from a dropship, loot weapons and fight across a mountain valley.</p><div class="p-meta"><b>TypeScript · Three.js · Cloudflare Workers</b></div></article></div></section>
+        <section class="sec" data-reveal aria-labelledby="r-cert"><h2 id="r-cert">Certification &amp; training</h2><div id="rCert" class="certs"><div class="cert"><i class="fas fa-award" aria-hidden="true"></i><div><h3>Web Development Certification</h3><div class="place">Shopify &amp; WordPress — Venus IT Institute</div><span class="badge">Completed</span></div></div><div class="cert"><i class="fas fa-code" aria-hidden="true"></i><div><h3>Self-Taught Front-End Development</h3><div class="place">Independent study &amp; project work</div><span class="badge">Jan 2025 – Jul 2026</span></div></div></div></section>
       </div>
     </div>
+
+    <section class="sec" data-reveal aria-labelledby="r-proj"><h2 id="r-proj">Live projects</h2>
+      <p class="p-more">Screenshots, details and case studies for each project: <a href="https://mdlimonali.com/work/">mdlimonali.com/work</a></p>
+      <div id="rProjects" class="projects live-list"><article class="proj" data-id="18"><h3><a href="https://cartpulse-api.isportsrep.workers.dev/" target="_blank" rel="noopener">CartPulse</a></h3><div class="p-type">Cart tracking dashboard</div><div class="p-url">cartpulse-api.isportsrep.workers.dev</div></article><article class="proj" data-id="3"><h3><a href="https://parfumerep.com" target="_blank" rel="noopener">Parfume Store</a></h3><div class="p-type">WooCommerce store</div><div class="p-url">parfumerep.com</div></article><article class="proj" data-id="7"><h3><a href="https://footseason.com" target="_blank" rel="noopener">FootSeason</a></h3><div class="p-type">WooCommerce store</div><div class="p-url">footseason.com</div></article><article class="proj" data-id="13"><h3><a href="https://isportsrep.com" target="_blank" rel="noopener">ISPORTSREP</a></h3><div class="p-type">Shopify store</div><div class="p-url">isportsrep.com</div></article><article class="proj" data-id="9"><h3><a href="https://my-store.mdlimonali.workers.dev" target="_blank" rel="noopener">Streetwear</a></h3><div class="p-type">Full-stack e-commerce</div><div class="p-url">my-store.mdlimonali.workers.dev</div></article><article class="proj" data-id="11"><h3><a href="https://mdlimonali.com/work/money-tracker/" target="_blank" rel="noopener">Money Tracker</a></h3><div class="p-type">Android app</div><div class="p-url">mdlimonali.com/work/money-tracker</div></article><article class="proj" data-id="17"><h3><a href="https://saqclothes.com/" target="_blank" rel="noopener">SAQ Clothes</a></h3><div class="p-type">Clothing brand store</div><div class="p-url">saqclothes.com</div></article><article class="proj" data-id="14"><h3><a href="https://mdlimonali.com/work/mail-tracker/" target="_blank" rel="noopener">Mail Merge &amp; Tracker</a></h3><div class="p-type">Email tool · Windows &amp; Mac</div><div class="p-url">mdlimonali.com/work/mail-tracker</div></article><article class="proj" data-id="16"><h3><a href="https://school-management.mdlimonali.workers.dev" target="_blank" rel="noopener">School Management</a></h3><div class="p-type">Web app</div><div class="p-url">school-management.mdlimonali.workers.dev</div></article><article class="proj" data-id="12"><h3><a href="https://extraction-game.mdlimonali.workers.dev" target="_blank" rel="noopener">Extraction</a></h3><div class="p-type">Browser &amp; Android game</div><div class="p-url">extraction-game.mdlimonali.workers.dev</div></article><article class="proj" data-id="15"><h3><a href="https://arventa-strike.mdlimonali.workers.dev" target="_blank" rel="noopener">Arventa Strike 3D</a></h3><div class="p-type">3D browser game</div><div class="p-url">arventa-strike.mdlimonali.workers.dev</div></article></div></section>
+
     <section class="sec online" data-reveal aria-labelledby="r-links"><h2 id="r-links">Online</h2><dl class="links"><div><dt>GitHub</dt><dd><a href="https://github.com/MDLIMONALI100/LIMON" target="_blank" rel="noopener me">github.com/MDLIMONALI100</a></dd></div><div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/md-limon-ali-bd/" target="_blank" rel="noopener me">linkedin.com/in/md-limon-ali-bd</a></dd></div><div><dt>Upwork</dt><dd><a href="https://www.upwork.com/freelancers/~01fad5e7c367f29102" target="_blank" rel="noopener me">upwork.com/freelancers/~01fad5e7c367f29102</a></dd></div><div><dt>Facebook</dt><dd><a href="https://www.facebook.com/mdlimonalibd" target="_blank" rel="noopener me">facebook.com/mdlimonalibd</a></dd></div></dl></section>
   </article>
 
@@ -275,16 +288,15 @@ a{color:inherit;text-decoration:none;}img{max-width:100%;display:block;}button{f
   }
   /* sidebar entries stack (title, place, time); experience in the main column keeps the time on the right */
   var entry=function(it){return '<div class="entry"><h3>'+esc(it.role)+'</h3><div class="place">'+esc(it.place)+'</div><div class="e-time">'+esc(it.time)+'</div></div>';};
-  var rowEntry=function(it){return '<div class="entry row"><div><h3>'+esc(it.role)+'</h3><div class="place">'+esc(it.place)+'</div></div><div class="e-time">'+esc(it.time)+'</div></div>';};
-  /* a project added later in admin: first sentence of its description only, so the PDF stays one page */
-  var short=function(s){s=String(s||'').replace(/\s+/g,' ').trim();var m=s.match(/^.*?[.!?](\s|$)/);s=m?m[0].trim():s;return s.length>150?s.slice(0,147).replace(/\s+\S*$/,'')+'…':s;};
+  var certEntry=function(it,i){return '<div class="cert"><i class="fas '+(i?'fa-code':'fa-award')+'" aria-hidden="true"></i><div><h3>'+esc(it.role)+'</h3><div class="place">'+esc(it.place)+'</div><span class="badge">'+esc(it.time)+'</span></div></div>';};
+    var host=function(u){return String(u||'').replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'');};
   var isEdu=function(it){return /college|university|school|academy/i.test(it.place||'');};
   sb.from('site_content').select('key,value').then(function(r){
     var C={};(r.data||[]).forEach(function(x){C[x.key]=x.value;});
     var sk=list(C,'skills_list');if(sk)$('rSkills').innerHTML=skillsHtml(sk.map(function(s){return s.name;}));
     var c1=list(C,'bg_col1_items'),c2=list(C,'bg_col2_items'),lg=list(C,'bg_langs');
-    if(c1){$('rExp').innerHTML=c1.filter(function(i){return !isEdu(i);}).map(rowEntry).join('');$('rEdu').innerHTML=c1.filter(isEdu).map(entry).join('');}
-    if(c2)$('rCert').innerHTML=c2.map(entry).join('');
+    if(c1){$('rExp').innerHTML=c1.filter(function(i){return !isEdu(i);}).map(entry).join('');$('rEdu').innerHTML=c1.filter(isEdu).map(entry).join('');}
+    if(c2)$('rCert').innerHTML=c2.map(certEntry).join('');
     if(lg)$('rLangs').innerHTML=lg.map(function(l){return '<li>'+esc(l)+'</li>';}).join('');
   },function(){});
   /* only published projects, in your admin order; a project added later gets a simple entry */
@@ -295,7 +307,7 @@ a{color:inherit;text-decoration:none;}img{max-width:100%;display:block;}button{f
     r.data.forEach(function(p){
       var n=box.querySelector('[data-id="'+p.id+'"]');
       if(!n){n=document.createElement('article');n.className='proj';n.dataset.id=p.id;
-        n.innerHTML='<h3><a href="'+esc(safe(p.url))+'" target="_blank" rel="noopener">'+esc(p.title)+'</a></h3><div class="p-type">'+esc(p.subtitle)+'</div><p>'+esc(short(p.description))+'</p><div class="p-meta">'+(p.platform?'<b>'+esc(p.platform)+'</b> · ':'')+esc(String(p.url||'').replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))+'</div>';}
+        n.innerHTML='<h3><a href="'+esc(safe(p.url))+'" target="_blank" rel="noopener">'+esc(p.title)+'</a></h3><div class="p-type">'+esc(p.subtitle)+'</div><div class="p-url">'+esc(host(p.url))+'</div>';}
       box.appendChild(n);
     });
     done();
