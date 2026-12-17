@@ -284,19 +284,54 @@ list.appendChild(row);
   window.addEventListener('scroll',onScroll,{passive:true});
   window.addEventListener('resize',onScroll,{passive:true});
 
-  /* ---- project cards: "Show details" opens role, highlights and tech ---- */
+  /* ---- project cards: "Show details" slides a drawer in from the right (the page itself does not move) ---- */
+  var drawer=null,drFrom=null;
+  function buildDrawer(){
+    drawer=document.createElement('dialog');drawer.className='drawer';drawer.setAttribute('aria-labelledby','drTitle');
+    drawer.innerHTML='<div class="dr-bar"><span>Project details</span><button class="dr-close" type="button" aria-label="Close project details"><i class="fas fa-xmark" aria-hidden="true"></i></button></div><div class="dr-body"></div><div class="dr-foot"></div>';
+    document.body.appendChild(drawer);
+    drawer.querySelector('.dr-close').addEventListener('click',closeDrawer);
+    drawer.addEventListener('click',function(e){if(e.target===drawer)closeDrawer();});
+    drawer.addEventListener('cancel',function(e){e.preventDefault();closeDrawer();});
+    drawer.addEventListener('close',function(){if(drFrom&&drFrom.focus)drFrom.focus();});
+  }
+  function closeDrawer(){
+    if(!drawer||!drawer.open)return;
+    drawer.classList.remove('in');
+    if(drFrom)drFrom.setAttribute('aria-expanded','false');
+    setTimeout(function(){drawer.close();},reduce?0:600);
+  }
+  function openDrawer(row,btn){
+    if(!drawer)buildDrawer();
+    drFrom=btn;
+    var q=function(sel){return row.querySelector(sel);},clone=function(sel){var n=q(sel);return n?n.outerHTML:'';};
+    var img=q('.proj-shot img'),link=q('.proj-actions a.btn');
+    var full=q('.proj-full')||q('.proj-desc');
+    var html='';
+    if(img)html+='<div class="dr-shot"><img src="'+img.getAttribute('src')+'" alt="'+(img.getAttribute('alt')||'').replace(/"/g,'&quot;')+'"></div>';
+    html+=clone('.proj-top');
+    html+='<h2 id="drTitle">'+(q('h3')?q('h3').innerHTML:'')+'</h2>';
+    html+=clone('.proj-sub');
+    if(full)html+='<p class="proj-desc">'+full.innerHTML+'</p>';
+    html+=clone('.proj-facts')+clone('.proj-stack');
+    drawer.querySelector('.dr-body').innerHTML=html;
+    drawer.querySelector('.dr-body').scrollTop=0;
+    drawer.querySelector('.dr-foot').innerHTML=link?link.outerHTML:'';
+    drawer.showModal();btn.setAttribute('aria-expanded','true');
+    requestAnimationFrame(function(){requestAnimationFrame(function(){drawer.classList.add('in');});});
+    drawer.querySelector('.dr-close').focus();
+  }
   document.addEventListener('click',function(e){
     var b=e.target.closest('.proj-more-btn');if(!b)return;
-    var row=b.closest('.proj-row'),open=!row.classList.contains('more-open');
-    row.classList.toggle('more-open',open);b.setAttribute('aria-expanded',open);
-    b.querySelector('span').textContent=open?'Hide details':'Show details';
+    var row=b.closest('.proj-row');if(!row)return;
+    e.preventDefault();openDrawer(row,b);
   });
 
   /* ---- jump chips: smooth scroll inside the page ---- */
   document.addEventListener('click',function(e){
     var b=e.target.closest('[data-scroll]');if(!b)return;
     var t=document.getElementById(b.getAttribute('data-scroll'));if(!t)return;
-    window.scrollTo({top:Math.max(0,t.getBoundingClientRect().top+window.scrollY-nav()-18),behavior:reduce?'auto':'smooth'});
+    var y=Math.max(0,t.getBoundingClientRect().top+window.scrollY-nav()-18);if(window.__lenis)window.__lenis.scrollTo(y,{duration:1.4});else window.scrollTo({top:y,behavior:reduce?'auto':'smooth'});
   });
 
   /* ================= BLOG ================= */
@@ -512,4 +547,69 @@ list.appendChild(row);
   bar.addEventListener('click',function(e){var b=e.target.closest('button[data-cat]');if(!b)return;current=b.dataset.cat;render();});
   new MutationObserver(function(){if(!busy)render();}).observe(list,{childList:true});
   render();
+})();
+
+/* ============================== smooth scrolling (Lenis) ==============================
+   Desktop mouse/trackpad only: phones keep their own native scrolling, and it is off for
+   people who ask their system for reduced motion. Overlays (article reader, phone menu,
+   photo viewer) scroll on their own and pause it. */
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(window.matchMedia('(pointer: coarse)').matches)return;
+  var s=document.createElement('script');
+  s.src='https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js';s.async=true;
+  s.onload=function(){
+    if(!window.Lenis)return;
+    var lenis=new Lenis({lerp:.09,smoothWheel:true,anchors:true,
+      prevent:function(n){return !!(n&&n.closest&&n.closest('.reader,.nav-links,.lightbox,.drawer'));}});
+    window.__lenis=lenis;
+    function raf(t){lenis.raf(t);requestAnimationFrame(raf);}requestAnimationFrame(raf);
+    var sync=function(){
+      var hold=document.body.classList.contains('reader-open')||!!document.querySelector('.nav-links.open')||!!document.querySelector('.lightbox[open],.drawer[open]');
+      if(hold)lenis.stop();else lenis.start();
+    };
+    new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class','open'],subtree:true});
+    sync();
+  };
+  document.head.appendChild(s);
+})();
+
+/* phone menu open: the page behind it stays still */
+(function(){
+  var links=document.getElementById('navLinks');if(!links)return;
+  new MutationObserver(function(){document.documentElement.style.overflow=links.classList.contains('open')?'hidden':'';}).observe(links,{attributes:true,attributeFilter:['class']});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&links.classList.contains('open')){var t=document.getElementById('navToggle');if(t)t.click();}});
+})();
+
+/* ============================== photo viewer (/photos/) ============================== */
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('.photo-card'));
+  if(!cards.length||typeof HTMLDialogElement!=='function')return;
+  var d=document.createElement('dialog');d.className='lightbox';d.setAttribute('aria-label','Photo viewer');
+  d.innerHTML='<div class="lb-bar"><span class="lb-count" aria-live="polite"></span><div class="lb-nav"><button class="lb-btn lb-prev" type="button" aria-label="Previous photo"><i class="fas fa-arrow-left" aria-hidden="true"></i></button><button class="lb-btn lb-next" type="button" aria-label="Next photo"><i class="fas fa-arrow-right" aria-hidden="true"></i></button><button class="lb-btn lb-close" type="button" aria-label="Close photo viewer"><i class="fas fa-xmark" aria-hidden="true"></i></button></div></div><div class="lb-stage"><img alt=""></div><p class="lb-cap"></p>';
+  document.body.appendChild(d);
+  var img=d.querySelector('.lb-stage img'),cap=d.querySelector('.lb-cap'),cnt=d.querySelector('.lb-count'),i=0,lastFocus=null;
+  function show(n){
+    i=(n+cards.length)%cards.length;
+    var src=cards[i].querySelector('img'),fc=cards[i].querySelector('figcaption');
+    img.src=src.currentSrc||src.src;img.alt=src.alt;
+    cap.textContent=fc?fc.textContent:'';
+    cnt.textContent=String(i+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');
+  }
+  function open(n){lastFocus=document.activeElement;show(n);d.showModal();d.querySelector('.lb-close').focus();}
+  d.addEventListener('close',function(){if(lastFocus&&lastFocus.focus)lastFocus.focus();});
+  cards.forEach(function(c,n){
+    var im=c.querySelector('img');if(!im)return;
+    im.setAttribute('tabindex','0');im.setAttribute('role','button');
+    im.addEventListener('click',function(){open(n);});
+    im.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(n);}});
+  });
+  d.querySelector('.lb-prev').addEventListener('click',function(){show(i-1);});
+  d.querySelector('.lb-next').addEventListener('click',function(){show(i+1);});
+  d.querySelector('.lb-close').addEventListener('click',function(){d.close();});
+  d.addEventListener('click',function(e){if(e.target===d||e.target.classList.contains('lb-stage'))d.close();});
+  d.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(i-1);else if(e.key==='ArrowRight')show(i+1);});
+  var x0=null;
+  d.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+  d.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)show(dx<0?i+1:i-1);x0=null;},{passive:true});
 })();
