@@ -31,6 +31,8 @@ html{scrollbar-gutter:stable;-webkit-text-size-adjust:100%;text-size-adjust:100%
 body{font-family:var(--font);font-size:var(--fs-body);line-height:1.6;color:var(--black);background:var(--white);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;overflow-x:clip;}
 img,svg,video{display:block;max-width:100%;height:auto;}
 img{filter:grayscale(1);}
+/* in colour: the profile photo and project screenshots */
+.hero-photo img,.proj-shot img,.pd-shot img,.dr-shot img{filter:none;}
 a{color:inherit;text-decoration:none;}
 button,input,textarea,select{font:inherit;color:inherit;}
 button{background:none;border:0;cursor:pointer;}
