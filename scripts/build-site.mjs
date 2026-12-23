@@ -411,7 +411,7 @@ function buildPhotos() {
   if (!shots.length) return;
   const u = `${SITE}/photos/`;
   const title = 'Md Limon Ali (Limon Dev) | Photos';
-  const desc = `Photos of Md Limon Ali, also known as Limon Dev and mdlimonali: web and game developer. Portfolio, Google profile and ${shots.length} pictures.`;
+  const desc = `${shots.length} photos of Md Limon Ali (Limon Dev, mdlimonali), web and game developer from Kushtia, Bangladesh: portraits, profile photos and everyday pictures.`;
   const NAMES = ['Limon Dev', 'mdlimonali', 'Limon', 'Limon Kushtia', 'MD LIMON ALI'];
   const same = [...new Set([GBP, ...SOCIAL.sameAs(socialLinks)])];
   const ld = jsonLd({
@@ -436,6 +436,13 @@ function buildPhotos() {
 <meta property="og:url" content="${u}"><meta property="og:image" content="${esc(shots[0].loc)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${esc(shots[0].loc)}">
 `;
+  /* text about the person in the photos, so Google has more than captions to go on; facts match the front page and /resume/ */
+  const about = `<div class="blk photo-about">
+          <h2>About Md Limon Ali</h2>
+          <p class="seo-note">Md Limon Ali is a web and game developer from Amla, Mirpur, in Kushtia, Bangladesh. Online he also goes by Limon Dev, mdlimonali and Limon Kushtia. He builds Shopify stores, WordPress and WooCommerce websites, custom-coded sites and web apps, and makes games such as <a href="/blog/arventa-strike-battle-royale/">Arventa Strike</a>, a 3D battle royale that runs in the browser.</p>
+          <p class="seo-note">He has worked as a web developer at E Code Craft and is studying for a Bachelor of Arts at Kushtia Government College. The photos on this page are of him: portraits, the profile photos he uses online, and everyday pictures with friends and at work.</p>
+          <p class="seo-note">Read <a href="/blog/md-limon-ali-web-developer/">more about Md Limon Ali</a>, see <a href="/work/">his projects</a>, view <a href="/resume/">his resume</a> or <a href="/contact/">get in touch</a>.</p>
+        </div>`;
   const style = ''; // photo page styles live in assets/css/main.css
   const main = `<main id="scroller">
 
@@ -452,6 +459,7 @@ function buildPhotos() {
         <p class="lede d3" data-anim>Photos of Md Limon Ali, also known as Limon Dev (mdlimonali), web &amp; game developer.</p>
         <div class="photo-links d3" data-anim><a class="btn btn-primary" href="/"><i class="fas fa-arrow-right" aria-hidden="true"></i>Portfolio</a><a class="btn btn-outline" href="/work/"><i class="fas fa-briefcase" aria-hidden="true"></i>Projects</a><a class="btn btn-outline" href="${esc(GBP)}" target="_blank" rel="noopener"><i class="fab fa-google" aria-hidden="true"></i>Google Business Profile</a></div>
         <div class="photo-grid d4" data-anim>${figs}</div>
+        ${about}
         <p class="footer-line d5" data-anim>&copy; ${new Date().getFullYear()} Md Limon Ali &middot; Limon Dev &middot; mdlimonali.com</p>
       </div></div>
     </div>
