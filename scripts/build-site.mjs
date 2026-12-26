@@ -380,8 +380,8 @@ const personLd = jsonLd({
   '@graph': [{
     '@type': 'Person', '@id': `${SITE}/#person`, name: 'Md Limon Ali', jobTitle: 'Web & Game Developer', url: `${SITE}/`,
     address: { '@type': 'PostalAddress', addressLocality: 'Kushtia', addressRegion: 'Khulna Division', addressCountry: 'BD' },
-    /* only pictures of the person: listing blog covers and screenshots here made Google Images open the home page instead of the article */
-    image: allImages.filter((i) => [HERO.loc, PORTRAIT.loc, AVATAR.loc].includes(i.loc)).map((i) => imageObject(i.loc, i.alt)),
+    /* keep every image here: these photos rank for the name through the home page (removing them on 2026-12-26 dropped them from Google Images) */
+    image: allImages.map((i) => imageObject(i.loc, i.alt)),
   }],
 });
 for (const f of ['index.html', 'work/index.html', 'blog/index.html']) {
