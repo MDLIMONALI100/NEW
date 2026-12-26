@@ -486,7 +486,8 @@ list.appendChild(row);
 
   /* old ?post=slug links move to the real page for that article */
   var oldQ=new URLSearchParams(location.search).get('post');
-  if(oldQ&&!staticPost&&/^[a-z0-9-]+$/i.test(oldQ)){location.replace('/blog/'+oldQ+'/');return;}
+  /* live=1 comes from 404.html: the article has no page yet, so open it here instead of bouncing back */
+  if(oldQ&&!staticPost&&!/[?&]live=1/.test(location.search)&&/^[a-z0-9-]+$/i.test(oldQ)){location.replace('/blog/'+oldQ+'/');return;}
   if(staticPost){
     /* the article is already in the HTML (so Google can read it): just wire up the reader */
     $('scroller').inert=true;document.querySelector('.navbar').inert=true;reader.inert=false;

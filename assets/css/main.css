@@ -198,10 +198,12 @@ p a:hover,.faq-a a:hover{text-underline-offset:6px;}
 .hero-tagline strong{font-weight:600;}
 .signature{margin-top:16px;font-size:var(--fs-sm);font-weight:500;letter-spacing:.06em;}
 .signature::before{content:'\2014\00a0';}
-.social-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;}
+.social-line{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;}
+.social-row{display:contents;}
 .social-icon{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:var(--line);border-radius:50%;font-size:1rem;transition:background-color .35s var(--ease),color .35s var(--ease),transform .5s var(--ease);}
 .social-icon:hover{background:var(--black);color:var(--white);transform:translateY(-3px);}
-@media(min-width:1200px){.social-row{display:none;}} /* wide screens: the icons live on the right edge only */
+@media(max-width:480px){.social-line{gap:6px;}.social-line .social-icon{width:40px;height:40px;}}
+@media(min-width:1200px){.social-line{display:none;}} /* wide screens: the icons live on the right edge only */
 .stat-bars{display:none;} /* kept in the page for the admin panel, not shown */
 .hero-photo{position:relative;overflow:hidden;background:var(--white);-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 98%),linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,#000 62%,transparent 98%),linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%);mask-composite:intersect;}
 .hero-photo img{width:100%;height:auto;aspect-ratio:4/5;max-height:calc(100vh - var(--nav-h) - 96px);max-height:calc(100svh - var(--nav-h) - 96px);object-fit:cover;object-position:center top;transform:scale(1.12);transition:transform 1.8s var(--ease) .2s;}

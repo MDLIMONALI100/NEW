@@ -380,7 +380,8 @@ const personLd = jsonLd({
   '@graph': [{
     '@type': 'Person', '@id': `${SITE}/#person`, name: 'Md Limon Ali', jobTitle: 'Web & Game Developer', url: `${SITE}/`,
     address: { '@type': 'PostalAddress', addressLocality: 'Kushtia', addressRegion: 'Khulna Division', addressCountry: 'BD' },
-    image: allImages.map((i) => imageObject(i.loc, i.alt)),
+    /* only pictures of the person: listing blog covers and screenshots here made Google Images open the home page instead of the article */
+    image: allImages.filter((i) => [HERO.loc, PORTRAIT.loc, AVATAR.loc].includes(i.loc)).map((i) => imageObject(i.loc, i.alt)),
   }],
 });
 for (const f of ['index.html', 'work/index.html', 'blog/index.html']) {
@@ -410,8 +411,8 @@ function buildPhotos() {
   }
   if (!shots.length) return;
   const u = `${SITE}/photos/`;
-  const title = 'Md Limon Ali (Limon Dev) | Photos';
-  const desc = `${shots.length} photos of Md Limon Ali (Limon Dev, mdlimonali), web and game developer from Kushtia, Bangladesh: portraits, profile photos and everyday pictures.`;
+  const title = 'Md Limon Ali Photos & Images (mdlimonali) | Limon Dev';
+  const desc = `${shots.length} photos and images of Md Limon Ali (mdlimonali, Limon Dev), web and game developer from Kushtia, Bangladesh: portraits, profile photos and everyday pictures.`;
   const NAMES = ['Limon Dev', 'mdlimonali', 'Limon', 'Limon Kushtia', 'MD LIMON ALI'];
   const same = [...new Set([GBP, ...SOCIAL.sameAs(socialLinks)])];
   const ld = jsonLd({
@@ -456,7 +457,7 @@ function buildPhotos() {
       <div class="content-panel"><div class="content-inner">
         <p class="eyebrow d1" data-anim>Photos</p>
         <h1 class="page-h1 h-stack d2" data-anim><span class="h-top">Md Limon Ali</span><span class="h-big">Limon Dev</span></h1>
-        <p class="lede d3" data-anim>Photos of Md Limon Ali, also known as Limon Dev (mdlimonali), web &amp; game developer.</p>
+        <p class="lede d3" data-anim>Photos and images of Md Limon Ali, also known as Limon Dev (mdlimonali), web &amp; game developer.</p>
         <div class="photo-links d3" data-anim><a class="btn btn-primary" href="/"><i class="fas fa-arrow-right" aria-hidden="true"></i>Portfolio</a><a class="btn btn-outline" href="/work/"><i class="fas fa-briefcase" aria-hidden="true"></i>Projects</a><a class="btn btn-outline" href="${esc(GBP)}" target="_blank" rel="noopener"><i class="fab fa-google" aria-hidden="true"></i>Google Business Profile</a></div>
         <div class="photo-grid d4" data-anim>${figs}</div>
         ${about}
